@@ -1,0 +1,6 @@
+{
+  "name": "SwiftRtport — Звіт за 5 хвилин замість 5 годин",
+  "description": "B2B-сервіс автоматизованої корпоративної та фінансової звітності SwiftRtport. Консолідація даних з ERP, CRM і таблиць у готові управлінські звіти за 5 хвилин.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
