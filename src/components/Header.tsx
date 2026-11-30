@@ -26,7 +26,7 @@ export function Header({ onRequestDemo }: HeaderProps) {
           href="#top"
           className="font-display text-lg font-bold tracking-tight text-[#F4F5F7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
         >
-          SwiftRtport
+          SwiftReport
         </a>
 
         {/* Zone 2: 5 concise single-line text nav links */}
