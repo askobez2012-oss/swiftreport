@@ -1,1 +1,1 @@
-export { CaseStudiesSection } fron "../компоненты/CaseStudiesSection";
+export { CaseStudiesSection } from "../компоненты/CaseStudiesSection";
