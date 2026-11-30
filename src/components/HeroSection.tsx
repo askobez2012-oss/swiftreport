@@ -3,10 +3,16 @@ import { HERO_METRICS } from '../data/landingData';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
-  onStartTrial: () => void;
+  onStartTrial?: () => void;
+  onOpenDemo?: (presetNote?: string) => void;
+  onScrollToCalculator?: () => void;
 }
 
-export function HeroSection({ onStartTrial }: HeroSectionProps) {
+export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: HeroSectionProps) {
+  const handlePrimaryAction = () => {
+    if (onOpenDemo) onOpenDemo();
+    else onStartTrial?.();
+  };
   return (
     <section id="top" className="mx-auto max-w-[1200px] px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
@@ -34,7 +40,7 @@ export function HeroSection({ onStartTrial }: HeroSectionProps) {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <button
               type="button"
-              onClick={onStartTrial}
+              onClick={handlePrimaryAction}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-[#090A0D] transition-colors duration-150 hover:bg-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090A0D]"
             >
               <span>Отримати тестовий звіт</span>
