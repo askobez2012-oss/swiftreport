@@ -418,3 +418,13 @@ export const NAV_LINKS = [
   { href: "#pricing", label: "Тарифы" },
   { href: "#faq", label: "Вопросы" },
 ];
+
+
+export interface ServiceModule { id: string; index: string; title: string; price: string; summary: string; deliverables: string[]; }
+export const SERVICE_MODULES: ServiceModule[] = [
+{ id:'consolidation', index:'01.', title:'Консолідація фінансових даних', price:'від 29 000 ₽ / міс', summary:'Збирайте фінансові показники з облікових систем, банків і таблиць в одному узгодженому звіті.', deliverables:['Єдиний P&L та Cash Flow','Звірка джерел і валют','Експорт PDF та XLSX'] },
+{ id:'board-deck', index:'02.', title:'Звіти для ради директорів', price:'від 19 000 ₽ / міс', summary:'Формуйте структуровані пакети управлінської звітності для керівництва та власників бізнесу.', deliverables:['Брендовані звіти','Ключові KPI та динаміка','План-факт аналіз'] },
+{ id:'reconciliation', index:'03.', title:'Контроль і звірка показників', price:'від 15 000 ₽ / міс', summary:'Виявляйте розбіжності між джерелами до публікації звіту та зберігайте історію перевірок.', deliverables:['Контрольні правила','Пошук дублів і відхилень','Журнал перевірок'] },
+{ id:'portal', index:'04.', title:'Портал звітності та автоматизація', price:'За запитом', summary:'Надавайте командам доступ до актуальних звітів з рольовими обмеженнями та регулярним оновленням.', deliverables:['Персональні панелі','Рольовий доступ','Автоматичне оновлення'] },
+];
+export const REPORT_TABS: Array<{ id: ReportTabId; label: string }> = Object.values(REPORT_PREVIEWS).map(({ id, tabLabel }) => ({ id, label: tabLabel }));

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { REPORT_TABS, SERVICE_MODULES } from '../data/landingData';
+import { REPORT_PREVIEWS, REPORT_TABS, SERVICE_MODULES, type ReportTabId } from '../data/landingData';
 import { ResilientImage } from './ResilientImage';
 
 interface ServicesSectionProps {
@@ -8,11 +8,11 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const [activeTabId, setActiveTabId] = useState<'pnl' | 'cashflow' | 'unit'>('pnl');
+  const [activeTabId, setActiveTabId] = useState<ReportTabId>('pnl');
   const [reportsPerMonth, setReportsPerMonth] = useState<number>(12);
   const [hoursPerReport, setHoursPerReport] = useState<number>(5);
 
-  const activeReport = REPORT_TABS.find((t) => t.id === activeTabId) ?? REPORT_TABS[0];
+  const activeReport = REPORT_PREVIEWS[activeTabId];
 
   const manualHoursMonth = reportsPerMonth * hoursPerReport;
   const swiftHoursMonth = Math.max(1, Math.round((reportsPerMonth * 5) / 60));
@@ -120,12 +120,12 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       </thead>
                       <tbody className="divide-y divide-white/[0.06] font-mono tabular-nums">
                         {activeReport.rows.map((row) => (
-                          <tr key={row.metric}>
-                            <td className="py-2 pr-3 font-sans text-[#E5E7EB]">{row.metric}</td>
-                            <td className="py-2 px-2 text-right text-sky-200">{row.plan}</td>
+                          <tr key={row.unit}>
+                            <td className="py-2 pr-3 font-sans text-[#E5E7EB]">{row.unit}</td>
+                            <td className="py-2 px-2 text-right text-sky-200">{row.source}</td>
                             <td className="py-2 px-2 text-right text-[#F4F5F7]">{row.fact}</td>
                             <td className="py-2 pl-2 text-right text-emerald-200">
-                              {row.delta}
+                              {row.planDelta}
                             </td>
                           </tr>
                         ))}
