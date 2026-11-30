@@ -10,7 +10,7 @@ export function Footer() {
               href="#top"
               className="font-display text-lg font-bold tracking-tight text-[#F4F5F7]"
             >
-              SwiftRtport
+              SwiftReport
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#9CA3AF]">
               B2B-сервіс автоматизованої фінансової та управлінської звітності. Звіт за 5 хвилин
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 SwiftRtport. Усі права захищено.</p>
+          <p>© 2026 SwiftReport. Усі права захищено.</p>
           <p>ISO/IEC 27001 · SOC 2 Type II · Шифрування TLS 1.3</p>
         </div>
       </div>
