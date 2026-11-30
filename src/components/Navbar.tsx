@@ -1,1 +1,1 @@
-export { Navbar } from «../компоненты/Navbar»;
+export { Navbar } from "../компоненты/Navbar";
