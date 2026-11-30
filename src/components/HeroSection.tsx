@@ -28,7 +28,8 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
             </p>
 
             <h1 className="mt-5 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#0F172A] text-balance">
-              Звіт за 5 хвилин замість 5 годин
+              Звіт за <span className="text-brand-accent">5 хвилин</span>{' '}
+              <span className="text-brand-accent">замість 5 годин</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[#0F172A] md:text-lg">
