@@ -19,7 +19,7 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
         {/* Left column: Value Proposition */}
         <div className="flex flex-col justify-between lg:col-span-6">
           <div>
-            <p className="text-xs font-medium text-[#9CA3AF]">
+            <p className="text-xs font-semibold text-[#CBD5E1]">
               <span>B2B-сервіс корпоративної звітності</span>
               <span aria-hidden="true" className="mx-2 text-white/25">
                 ·
@@ -31,7 +31,7 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
               Звіт за 5 хвилин замість 5 годин
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B4BAC5] md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E2E8F0] md:text-lg">
               SwiftRtport автоматично підключається до ваших ERP, CRM, банківських виписок і таблиць,
               звіряє розбіжності та формує готові фінансові й управлінські звіти для керівництва.
             </p>
@@ -55,7 +55,7 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
                   onScrollToCalculator();
                 }
               }}
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#D1D5DB] transition-colors duration-150 hover:text-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#F1F5F9] transition-colors duration-150 hover:text-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
             >
               Переглянути модулі звітності
             </a>
@@ -101,8 +101,8 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
             >
               {item.value}
             </div>
-            <p className="text-xs leading-relaxed text-[#9CA3AF] md:text-sm">{item.label}</p>
-            <p className="text-xs leading-relaxed text-[#64748B]">{item.detail}</p>
+            <p className="text-xs font-medium leading-relaxed text-[#E2E8F0] md:text-sm">{item.label}</p>
+            <p className="text-xs leading-relaxed text-[#CBD5E1]">{item.detail}</p>
           </div>
         ))}
       </div>
