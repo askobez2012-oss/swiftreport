@@ -112,8 +112,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     <table className="w-full text-left text-xs">
                       <thead>
                         <tr className="border-b border-white/[0.08] text-[#9CA3AF]">
-                          <th className="py-2 pr-3 font-medium">Показник</th>
-                          <th className="py-2 px-2 text-right font-medium">План</th>
+                          <th className="py-2 pr-3 font-medium">Підрозділ</th>
+                          <th className="py-2 px-2 text-right font-medium">Джерело</th>
                           <th className="py-2 px-2 text-right font-medium">Факт</th>
                           <th className="py-2 pl-2 text-right font-medium">Відхилення</th>
                         </tr>
