@@ -19,20 +19,20 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
         {/* Left column: Value Proposition */}
         <div className="flex flex-col justify-between lg:col-span-6">
           <div>
-            <p className="text-xs font-semibold text-[#CBD5E1]">
+            <p className="text-xs font-semibold text-[#0F172A]">
               <span>B2B-сервіс корпоративної звітності</span>
               <span aria-hidden="true" className="mx-2 text-white/25">
                 ·
               </span>
-              <span className="text-sky-200">SwiftRtport</span>
+              <span className="text-[#0F172A]">SwiftReport</span>
             </p>
 
-            <h1 className="mt-5 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#F4F5F7] text-balance">
+            <h1 className="mt-5 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#0F172A] text-balance">
               Звіт за 5 хвилин замість 5 годин
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E2E8F0] md:text-lg">
-              SwiftRtport автоматично підключається до ваших ERP, CRM, банківських виписок і таблиць,
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#0F172A] md:text-lg">
+              SwiftReport автоматично підключається до ваших ERP, CRM, банківських виписок і таблиць,
               звіряє розбіжності та формує готові фінансові й управлінські звіти для керівництва.
             </p>
           </div>
@@ -55,7 +55,7 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
                   onScrollToCalculator();
                 }
               }}
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#F1F5F9] transition-colors duration-150 hover:text-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F172A] transition-colors duration-150 hover:text-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
             >
               Переглянути модулі звітності
             </a>
@@ -67,8 +67,8 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
           <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] lg:aspect-auto lg:h-full lg:min-h-[380px]">
             <ResilientImage
               src="/src/assets/images/hero_analytics_workspace_1795606276382.jpg"
-              alt="Робоче місце фінансового директора з аналітичною панеллю SwiftRtport"
-              fallbackLabel="Аналітична панель SwiftRtport"
+              alt="Робоче місце фінансового директора з аналітичною панеллю SwiftReport"
+              fallbackLabel="Аналітична панель SwiftReport"
               className="h-full w-full object-cover"
             />
             <div
@@ -97,12 +97,12 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
         {HERO_KPIS.map((item) => (
           <div key={item.label} className="space-y-1.5">
             <div
-              className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-sky-200 md:text-3xl"
+              className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-[#334155] md:text-3xl"
             >
               {item.value}
             </div>
-            <p className="text-xs font-medium leading-relaxed text-[#E2E8F0] md:text-sm">{item.label}</p>
-            <p className="text-xs leading-relaxed text-[#CBD5E1]">{item.detail}</p>
+            <p className="text-xs font-medium leading-relaxed text-[#0F172A] md:text-sm">{item.label}</p>
+            <p className="text-xs leading-relaxed text-[#334155]">{item.detail}</p>
           </div>
         ))}
       </div>
