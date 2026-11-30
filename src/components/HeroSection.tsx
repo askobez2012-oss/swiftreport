@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { HERO_METRICS } from '../data/landingData';
+import { HERO_KPIS } from '../data/landingData';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -48,7 +48,13 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
             </button>
 
             <a
-              href="#services"
+              href="#calculator"
+              onClick={(event) => {
+                if (onScrollToCalculator) {
+                  event.preventDefault();
+                  onScrollToCalculator();
+                }
+              }}
               className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#D1D5DB] transition-colors duration-150 hover:text-amber-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-sm"
             >
               Переглянути модулі звітності
@@ -88,14 +94,15 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
 
       {/* Full-width 4-column quantified metrics bar below hero split */}
       <div className="mt-14 grid grid-cols-2 gap-6 border-y border-white/[0.08] py-8 lg:grid-cols-4 lg:gap-8">
-        {HERO_METRICS.map((item) => (
+        {HERO_KPIS.map((item) => (
           <div key={item.label} className="space-y-1.5">
             <div
-              className={`font-mono text-2xl font-semibold tracking-tight tabular-nums md:text-3xl ${item.accentClass}`}
+              className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-sky-200 md:text-3xl"
             >
               {item.value}
             </div>
             <p className="text-xs leading-relaxed text-[#9CA3AF] md:text-sm">{item.label}</p>
+            <p className="text-xs leading-relaxed text-[#64748B]">{item.detail}</p>
           </div>
         ))}
       </div>
