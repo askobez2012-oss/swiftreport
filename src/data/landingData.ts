@@ -417,6 +417,7 @@ export const NAV_LINKS = [
   { href: "#cases", label: "Кейси" },
   { href: "#pricing", label: "Тарифи" },
   { href: "#faq", label: "Запитання" },
+  { href: "#csv-analyzer", label: "CSV Analyzer" },
 ];
 
 

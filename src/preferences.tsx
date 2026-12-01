@@ -242,6 +242,7 @@ const en:Record<string,string>={
 "Персональні панелі":"Personal dashboards",
 "Рольовий доступ":"Role-based access",
 "Автоматичне оновлення":"Automatic updates"
+"Наверх":"Back to top"
 };
 type Pref={theme:Theme;language:Language;setTheme:(v:Theme)=>void;setLanguage:(v:Language)=>void;t:(s:string)=>string};
 const C=createContext<Pref|null>(null);
