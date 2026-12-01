@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { SERVICE_MODULES } from '../data/landingData';
+import { usePreferences } from '../preferences';
 
 interface ContactSectionProps {
   selectedService: string;
@@ -20,6 +21,7 @@ export function ContactSection({
   prefilledMessage,
   nameInputRef,
 }: ContactSectionProps) {
+  const { t } = usePreferences();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -52,17 +54,17 @@ export function ContactSection({
     const trimmedCompany = company.trim();
 
     if (trimmedName.length < 2) {
-      setErrorMessage('Вкажіть ваше імʼя та прізвище (мінімум 2 символи).');
+      setErrorMessage(t('Вкажіть ваше імʼя та прізвище (мінімум 2 символи).'));
       return;
     }
 
     if (!EMAIL_REGEX.test(trimmedEmail)) {
-      setErrorMessage('Перевірте коректність робочої електронної пошти.');
+      setErrorMessage(t('Перевірте коректність робочої електронної пошти.'));
       return;
     }
 
     if (trimmedCompany.length < 2) {
-      setErrorMessage('Вкажіть назву вашої компанії.');
+      setErrorMessage(t('Вкажіть назву вашої компанії.'));
       return;
     }
 
@@ -88,7 +90,7 @@ export function ContactSection({
       };
 
       if (!response.ok || !payload.ok || !payload.requestId) {
-        setErrorMessage(payload.error || 'Не вдалося надіслати заявку. Спробуйте ще раз.');
+        setErrorMessage(payload.error || t('Не вдалося надіслати заявку. Спробуйте ще раз.'));
         return;
       }
 
@@ -101,7 +103,7 @@ export function ContactSection({
       setCompany('');
       setMessage('');
     } catch {
-      setErrorMessage('Помилка зʼєднання із сервером. Перевірте мережу та повторіть спробу.');
+      setErrorMessage(t('Помилка зʼєднання із сервером. Перевірте мережу та повторіть спробу.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -113,41 +115,40 @@ export function ContactSection({
         {/* Left: Onboarding Steps */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <p className="text-xs font-medium text-sky-200">Форма звʼязку</p>
+            <p className="text-xs font-medium text-sky-200">{t('Форма звʼязку')}</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#F4F5F7] text-balance md:text-4xl">
-              Запустіть тестовий звіт на ваших даних
+              {t('Запустіть тестовий звіт на ваших даних')}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#B4BAC5]">
-              Залиште контакти — наш фінансовий архітектор звʼяжеться протягом 2 робочих годин та
-              допоможе налаштувати перший автоматичний звіт.
+              {t('Залиште контакти — наш фінансовий архітектор звʼяжеться протягом 2 робочих годин та допоможе налаштувати перший автоматичний звіт.')}
             </p>
 
             <div className="mt-8 space-y-5 border-t border-white/[0.08] pt-6">
               <div>
                 <h3 className="text-sm font-semibold text-[#F4F5F7]">
                   <span className="mr-2 font-mono text-amber-300">01.</span>
-                  Аудит джерел даних (20 хв)
+                  {t('Аудит джерел даних (20 хв)')}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
-                  Визначаємо структуру ваших ERP, CRM та таблиць, фіксуємо потрібні KPI.
+                  {t('Визначаємо структуру ваших ERP, CRM та таблиць, фіксуємо потрібні KPI.')}
                 </p>
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[#F4F5F7]">
                   <span className="mr-2 font-mono text-amber-300">02.</span>
-                  Підключення захищених конекторів
+                  {t('Підключення захищених конекторів')}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
-                  Налаштовуємо читання даних без втручання у роботу вашої основної облікової бази.
+                  {t('Налаштовуємо читання даних без втручання у роботу вашої основної облікової бази.')}
                 </p>
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[#F4F5F7]">
                   <span className="mr-2 font-mono text-amber-300">03.</span>
-                  Готовий звіт за 5 хвилин
+                  {t('Готовий звіт за 5 хвилин')}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
-                  Перевіряєте точність звірки на реальних цифрах та отримуєте графік оновлень.
+                  {t('Перевіряєте точність звірки на реальних цифрах та отримуєте графік оновлень.')}
                 </p>
               </div>
             </div>
@@ -155,15 +156,15 @@ export function ContactSection({
 
           <div className="mt-8 border-t border-white/[0.08] pt-6 text-xs text-[#9CA3AF]">
             <p>
-              Пряма лінія відділу впровадження:{' '}
+              {t('Пряма лінія відділу впровадження:')}{' '}
               <a
-                href="mailto:hello@swiftrtport.com"
+                href="mailto:hello@swiftreport.com"
                 className="font-medium text-[#E5E7EB] hover:text-amber-300"
               >
                 hello@swiftrtport.com
               </a>
             </p>
-            <p className="mt-1 font-mono tabular-nums">Пн–Пт, 09:00–18:00 (EET) · +380 (44) 390-45-12</p>
+            <p className="mt-1 font-mono tabular-nums">{t('Пн–Пт, 09:00–18:00 (EET) · +380 (44) 390-45-12')}</p>
           </div>
         </div>
 
@@ -175,19 +176,18 @@ export function ContactSection({
                 <div className="flex items-center gap-3 text-emerald-200">
                   <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
                   <h3 className="font-display text-xl font-semibold text-[#F4F5F7]">
-                    Заявку успішно зареєстровано
+                    {t('Заявку успішно зареєстровано')}
                   </h3>
                 </div>
                 <p className="text-sm leading-relaxed text-[#B4BAC5]">
-                  Номер звернення:{' '}
+                  {t('Номер звернення:')}{' '}
                   <span className="font-mono font-semibold text-amber-300">
                     {receipt.requestId}
                   </span>
-                  . Обраний напрямок: <span className="text-[#F4F5F7]">{receipt.service}</span>.
+                  {t('Обраний напрямок:')} <span className="text-[#F4F5F7]">{t(receipt.service)}</span>.
                 </p>
                 <p className="text-xs text-[#9CA3AF]">
-                  Ваш запит зареєстровано. Наша команда зв’яжеться з вами за вказаними контактами для узгодження наступних кроків.
-                  короткого технічного дзвінка.
+                  {t('Ваш запит зареєстровано. Наша команда зв’яжеться з вами за вказаними контактами для узгодження наступних кроків.')}
                 </p>
                 <div className="pt-2">
                   <button
@@ -195,7 +195,7 @@ export function ContactSection({
                     onClick={() => setReceipt(null)}
                     className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4F5F7] transition-colors hover:border-amber-400 hover:text-amber-300 cursor-pointer"
                   >
-                    Надіслати ще один запит
+                    {t('Надіслати ще один запит')}
                   </button>
                 </div>
               </div>
@@ -207,7 +207,7 @@ export function ContactSection({
                       htmlFor="contact-name"
                       className="block text-xs font-medium text-[#D1D5DB]"
                     >
-                      Імʼя та прізвище *
+                      {t('Імʼя та прізвище *')}
                     </label>
                     <input
                       ref={nameInputRef}
@@ -217,7 +217,7 @@ export function ContactSection({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Марія Коваленко"
+                      placeholder={t('Марія Коваленко')}
                       className="mt-2 w-full rounded-lg border border-white/10 bg-[#090A0D] px-4 py-2.5 text-sm text-[#F4F5F7] placeholder:text-[#6B7280] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
                     />
                   </div>
@@ -227,7 +227,7 @@ export function ContactSection({
                       htmlFor="contact-email"
                       className="block text-xs font-medium text-[#D1D5DB]"
                     >
-                      Робочий email *
+                      {t('Робочий email *')}
                     </label>
                     <input
                       id="contact-email"
@@ -248,7 +248,7 @@ export function ContactSection({
                       htmlFor="contact-company"
                       className="block text-xs font-medium text-[#D1D5DB]"
                     >
-                      Компанія *
+                      {t('Компанія *')}
                     </label>
                     <input
                       id="contact-company"
@@ -257,7 +257,7 @@ export function ContactSection({
                       required
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="ТОВ «АгроЛогістик»"
+                      placeholder={t('ТОВ «АгроЛогістик»')}
                       className="mt-2 w-full rounded-lg border border-white/10 bg-[#090A0D] px-4 py-2.5 text-sm text-[#F4F5F7] placeholder:text-[#6B7280] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
                     />
                   </div>
@@ -267,7 +267,7 @@ export function ContactSection({
                       htmlFor="contact-service"
                       className="block text-xs font-medium text-[#D1D5DB]"
                     >
-                      Модуль звітності
+                      {t('Модуль звітності')}
                     </label>
                     <select
                       id="contact-service"
@@ -277,11 +277,11 @@ export function ContactSection({
                       className="mt-2 w-full rounded-lg border border-white/10 bg-[#090A0D] px-4 py-2.5 text-sm text-[#F4F5F7] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
                     >
                       {SERVICE_MODULES.map((mod) => (
-                        <option key={mod.id} value={mod.title}>
+                        <option key={mod.id} value={t(mod.title)}>
                           {mod.title}
                         </option>
                       ))}
-                      <option value="Комплексний пілот SwiftReport">
+                      <option value="{t('Комплексний пілот SwiftReport')}">
                         Комплексний пілот SwiftReport
                       </option>
                     </select>
@@ -293,7 +293,7 @@ export function ContactSection({
                     htmlFor="contact-message"
                     className="block text-xs font-medium text-[#D1D5DB]"
                   >
-                    Які облікові системи ви використовуєте (необовʼязково)
+                    {t('Які облікові системи ви використовуєте (необовʼязково)')}
                   </label>
                   <textarea
                     id="contact-message"
@@ -301,7 +301,7 @@ export function ContactSection({
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Наприклад: BAS Бухгалтерія, HubSpot CRM, 4 банківські рахунки, щотижневий звіт Cash Flow."
+                    placeholder={t('Наприклад: BAS Бухгалтерія, HubSpot CRM, 4 банківські рахунки, щотижневий звіт Cash Flow.')}
                     className="mt-2 w-full rounded-lg border border-white/10 bg-[#090A0D] px-4 py-2.5 text-sm text-[#F4F5F7] placeholder:text-[#6B7280] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
                   />
                 </div>
@@ -318,7 +318,7 @@ export function ContactSection({
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-[#9CA3AF]">
-                    Надсилаючи форму, ви погоджуєтесь з умовами конфіденційності даних.
+                    {t('Надсилаючи форму, ви погоджуєтесь з умовами конфіденційності даних.')}
                   </p>
                   <button
                     type="submit"
@@ -328,7 +328,7 @@ export function ContactSection({
                     {isSubmitting && (
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     )}
-                    <span>{isSubmitting ? 'Надсилаємо...' : 'Надіслати заявку на демо'}</span>
+                    <span>{isSubmitting ? t('Надсилаємо...') : t('Надіслати заявку на демо')}</span>
                   </button>
                 </div>
               </form>

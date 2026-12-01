@@ -211,7 +211,17 @@ const en:Record<string,string>={
 "Катерина Соколова":"Kateryna Sokolova",
 "Дмитро Кравцов":"Dmytro Kravtsov",
 "Керівний партнер, «МедАльянс»":"Managing Partner, MedAlliance",
-"Обрати Старт":"Choose Starter"
+"Обрати Старт":"Choose Starter",
+"Вкажіть ваше імʼя та прізвище (мінімум 2 символи).":"Please enter your full name (at least 2 characters).",
+"Перевірте коректність робочої електронної пошти.":"Please enter a valid work email address.",
+"Вкажіть назву вашої компанії.":"Please enter your company name.",
+"Не вдалося надіслати заявку. Спробуйте ще раз.":"Unable to submit the request. Please try again.",
+"Помилка зʼєднання із сервером. Перевірте мережу та повторіть спробу.":"Connection error. Check your network and try again.",
+"Пн–Пт, 09:00–18:00 (EET) · +380 (44) 390-45-12":"Mon–Fri, 09:00–18:00 (EET) · +380 (44) 390-45-12",
+"Марія Коваленко":"Jane Smith",
+"ТОВ «АгроЛогістик»":"Acme Logistics LLC",
+"Комплексний пілот SwiftReport":"SwiftReport integrated pilot",
+"Наприклад: BAS Бухгалтерія, HubSpot CRM, 4 банківські рахунки, щотижневий звіт Cash Flow.":"For example: BAS Accounting, HubSpot CRM, four bank accounts, weekly Cash Flow report."
 };
 type Pref={theme:Theme;language:Language;setTheme:(v:Theme)=>void;setLanguage:(v:Language)=>void;t:(s:string)=>string};
 const C=createContext<Pref|null>(null);
