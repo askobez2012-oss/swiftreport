@@ -70,7 +70,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#090A0D] md:col-span-5">
                 <ResilientImage
                   src="/src/assets/images/service_consolidation_1795606277397.jpg"
-                  alt="Планшет зі зведеним фінансовим звітом P&L у SwiftRtport"
+                  alt="Планшет зі зведеним фінансовим звітом P&L у SwiftReport"
                   fallbackLabel="Консолідований P&L звіт"
                   className="aspect-[4/3] h-full w-full object-cover"
                 />
@@ -329,7 +329,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
               <div className="flex flex-col justify-between border-t border-white/[0.08] pt-4 md:col-span-5 md:border-t-0 md:border-l md:pl-6 md:pt-0">
                 <div>
-                  <p className="text-xs text-[#9CA3AF]">Результат зі SwiftRtport (5 хв/звіт)</p>
+                  <p className="text-xs text-[#9CA3AF]">Результат зі SwiftReport (5 хв/звіт)</p>
                   <div className="mt-2 font-mono text-2xl font-semibold text-emerald-200 tabular-nums">
                     {savedHoursMonth} год / міс
                   </div>

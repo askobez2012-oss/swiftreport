@@ -186,7 +186,7 @@ export function ContactSection({
                   . Обраний напрямок: <span className="text-[#F4F5F7]">{receipt.service}</span>.
                 </p>
                 <p className="text-xs text-[#9CA3AF]">
-                  Ми надіслали підтвердження на вашу електронну пошту та підготуємо час для
+                  Ваш запит зареєстровано. Наша команда зв’яжеться з вами за вказаними контактами для узгодження наступних кроків.
                   короткого технічного дзвінка.
                 </p>
                 <div className="pt-2">
@@ -281,8 +281,8 @@ export function ContactSection({
                           {mod.title}
                         </option>
                       ))}
-                      <option value="Комплексний пілот SwiftRtport">
-                        Комплексний пілот SwiftRtport
+                      <option value="Комплексний пілот SwiftReport">
+                        Комплексний пілот SwiftReport
                       </option>
                     </select>
                   </div>
