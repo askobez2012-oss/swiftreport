@@ -200,25 +200,25 @@ export interface ComparisonStep {
 export const WORKFLOW_COMPARISON: ComparisonStep[] = [
   {
     stage: 'Експорт даних із 1С, CRM і банків',
-    manualTime: '1 ч 20 мин',
+    manualTime: '1 год 20 хв',
     swiftTime: '45 сек',
     note: 'Пряма синхронізація через API за розкладом',
   },
   {
     stage: 'Нормалізація довідників та очищення даних',
-    manualTime: '1 ч 45 мин',
-    swiftTime: '1 мин 10 сек',
+    manualTime: '1 год 45 хв',
+    swiftTime: '1 хв 10 с',
     note: 'Автоматичне зіставлення номенклатури та юридичних осіб',
   },
   {
     stage: 'Розрахунок KPI, маржі та відхилень план/факт',
-    manualTime: '1 ч 15 мин',
-    swiftTime: '1 мин 30 сек',
+    manualTime: '1 год 15 хв',
+    swiftTime: '1 хв 30 с',
     note: 'Єдині правила розрахунку без пошкоджених посилань',
   },
   {
     stage: 'Формування PDF-звіту, перевірка та надсилання',
-    manualTime: '1 ч 00 мин',
+    manualTime: '1 год 00 хв',
     swiftTime: '53 сек',
     note: 'Готовий пакет на пошту та в месенджер',
   },
@@ -415,7 +415,7 @@ export const NAV_LINKS = [
   { href: "#capabilities", label: "Можливості" },
   { href: "#calculator", label: "Калькулятор" },
   { href: "#cases", label: "Кейси" },
-  { href: "#pricing", label: "Тарифы" },
+  { href: "#pricing", label: "Тарифи" },
   { href: "#faq", label: "Запитання" },
 ];
 
