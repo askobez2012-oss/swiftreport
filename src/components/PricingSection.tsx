@@ -21,7 +21,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               <p className="mt-6 break-words text-3xl font-bold text-slate-900">{t(tier.monthlyPrice)}</p>
               <p className="text-xs text-slate-500">{t(tier.unitLabel)}</p>
               <ul className="mt-6 flex-1 space-y-3 text-sm text-slate-600">
-                {tier.features.map((feature) => <li key={t(feature)} className="flex gap-2"><span className="shrink-0 text-emerald-600" aria-hidden="true">✓</span><span>{feature}</span></li>)}
+                {tier.features.map((feature) => <li key={t(feature)} className="flex gap-2"><span className="shrink-0 text-emerald-600" aria-hidden="true">✓</span><span>{t(feature)}</span></li>)}
               </ul>
               <button type="button" onClick={() => onSelectPlan(language === "en" ? `Interested in the ${t(tier.name)} plan.` : `Цікавить тариф «${t(tier.name)}».`)} className="mt-8 min-h-11 w-full rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">{t(tier.ctaLabel)}</button>
             </article>
