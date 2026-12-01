@@ -203,7 +203,15 @@ const en:Record<string,string>={
 "Тариф":"Plan",
 "Номер звернення:":"Request number:",
 "Обраний напрямок:":"Selected service:",
-"Запитати демонстрацію":"Request a demo"
+"Запитати демонстрацію":"Request a demo",
+"18+ систем":"18+ systems",
+"1С, Бітрікс24, amoCRM, МойСклад, PostgreSQL, Excel":"ERP, Bitrix24, amoCRM, MyWarehouse, PostgreSQL, Excel",
+"ГК «ПромВектор»":"PromVector Group",
+"Олексій Воронов":"Oleksii Voronov",
+"Катерина Соколова":"Kateryna Sokolova",
+"Дмитро Кравцов":"Dmytro Kravtsov",
+"Керівний партнер, «МедАльянс»":"Managing Partner, MedAlliance",
+"Обрати Старт":"Choose Starter"
 };
 type Pref={theme:Theme;language:Language;setTheme:(v:Theme)=>void;setLanguage:(v:Language)=>void;t:(s:string)=>string};
 const C=createContext<Pref|null>(null);
