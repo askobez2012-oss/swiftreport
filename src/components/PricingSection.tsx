@@ -1,10 +1,10 @@
-import { PRICING_TIERS } from "../data/landingData"; 
+import { PRICING_TIERS } from "../data/landingData";
 import { usePreferences } from "../preferences";
 
 interface PricingSectionProps { onSelectPlan: (note: string) => void; }
 
 export function PricingSection({ onSelectPlan }: PricingSectionProps) {
-  const { t } = usePreferences();
+ const {t,language}=usePreferences();
   return (
     <section id="pricing" className="scroll-mt-20 bg-slate-100/70 py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,9 +21,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               <p className="mt-6 break-words text-3xl font-bold text-slate-900">{t(tier.monthlyPrice)}</p>
               <p className="text-xs text-slate-500">{t(tier.unitLabel)}</p>
               <ul className="mt-6 flex-1 space-y-3 text-sm text-slate-600">
-                {tier.features.map((feature) => <li key={t(feature)} className="flex gap-2"><span className="shrink-0 text-emerald-600" aria-hidden="true">✓</span><span>{t(feature)}</span></li>)}
+                {tier.features.map((feature) => <li key={t(feature)} className="flex gap-2"><span className="shrink-0 text-emerald-600" aria-hidden="true">✓</span><span>{feature}</span></li>)}
               </ul>
-              <button type="button" onClick={() => onSelectPlan(`Цікавить тариф «${t(tier.name)}».`)} className="mt-8 min-h-11 w-full rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">{t(tier.ctaLabel)}</button>
+              <button type="button" onClick={() => onSelectPlan(`Цікавить тариф «${tier.name}».`)} className="mt-8 min-h-11 w-full rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">{t(tier.ctaLabel)}</button>
             </article>
           ))}
         </div>
