@@ -1,36 +1,4 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS } from "../data/landingData";
-
-interface HeaderProps { onRequestDemo: () => void; }
-
-export function Header({ onRequestDemo }: HeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const closeMenu = () => setMobileMenuOpen(false);
-  const openDemo = () => { closeMenu(); onRequestDemo(); };
-
-  return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <a href="#top" className="shrink-0 rounded-sm font-display text-lg font-extrabold tracking-tight text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">SwiftReport</a>
-        <nav aria-label="Головна навігація" className="hidden items-center gap-4 text-sm font-medium text-slate-600 lg:flex xl:gap-7">
-          {NAV_LINKS.map((link) => <a key={link.href} href={link.href} className="whitespace-nowrap py-2 transition-colors hover:text-sky-700">{link.label}</a>)}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={openDemo} className="hidden min-h-10 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 sm:inline-flex">Замовити демо</button>
-          <button type="button" aria-expanded={mobileMenuOpen} aria-controls="mobile-nav-drawer" aria-label={mobileMenuOpen ? "Закрити меню" : "Відкрити меню"} onClick={() => setMobileMenuOpen((open) => !open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-800 transition-colors hover:bg-slate-100 lg:hidden">
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-      {mobileMenuOpen && (
-        <div id="mobile-nav-drawer" className="border-t border-slate-200 bg-white px-4 py-4 sm:px-6 lg:hidden">
-          <nav aria-label="Мобільна навігація" className="mx-auto flex max-w-7xl flex-col gap-1">
-            {NAV_LINKS.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">{link.label}</a>)}
-            <button type="button" onClick={openDemo} className="mt-2 min-h-11 w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-700 sm:hidden">Замовити демо</button>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
-}
+import {useState} from "react";import {Menu,Moon,Sun,X} from "lucide-react";import {NAV_LINKS} from "../data/landingData";import {usePreferences} from "../preferences";
+interface HeaderProps{onRequestDemo:()=>void}
+export function Header({onRequestDemo}:HeaderProps){const [mobileMenuOpen,setMobileMenuOpen]=useState(false);const {theme,language,setTheme,setLanguage,t}=usePreferences();const close=()=>setMobileMenuOpen(false);const demo=()=>{close();onRequestDemo()};const controls=<div className="flex items-center gap-2"><button type="button" onClick={()=>setLanguage(language==="uk"?"en":"uk")} aria-label={language==="uk"?"Switch language to English":"Перемкнути мову на українську"} className="min-h-10 rounded-lg border border-line px-3 text-xs font-bold text-primary hover:bg-surface-alt">{language.toUpperCase()}</button><button type="button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={theme==="light"?"Switch to dark theme":"Switch to light theme"} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-primary hover:bg-surface-alt">{theme==="light"?<Moon className="h-4 w-4"/>:<Sun className="h-4 w-4"/>}</button></div>;
+return <header className="sticky top-0 z-40 border-b border-line bg-surface/95 text-primary backdrop-blur-md"><div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"><a href="#top" className="shrink-0 font-display text-lg font-extrabold tracking-tight text-primary">SwiftReport</a><nav aria-label={t("Головна навігація")} className="hidden items-center gap-4 text-sm font-medium text-secondary lg:flex xl:gap-7">{NAV_LINKS.map(x=><a key={x.href} href={x.href} className="whitespace-nowrap py-2 hover:text-accent">{t(x.label)}</a>)}</nav><div className="flex shrink-0 items-center gap-2"><div className="hidden sm:block">{controls}</div><button type="button" onClick={demo} className="hidden min-h-10 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-action-contrast sm:inline-flex">{t("Замовити демо")}</button><button type="button" aria-expanded={mobileMenuOpen} aria-controls="mobile-nav-drawer" aria-label={mobileMenuOpen?t("Закрити меню"):t("Відкрити меню")} onClick={()=>setMobileMenuOpen(v=>!v)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-primary lg:hidden">{mobileMenuOpen?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></div></div>{mobileMenuOpen&&<div id="mobile-nav-drawer" className="border-t border-line bg-surface px-4 py-4 sm:px-6 lg:hidden"><nav aria-label={t("Мобільна навігація")} className="mx-auto flex max-w-7xl flex-col gap-1">{NAV_LINKS.map(x=><a key={x.href} href={x.href} onClick={close} className="rounded-lg px-3 py-3 text-sm font-medium text-primary hover:bg-surface-alt">{t(x.label)}</a>)}<div className="flex justify-end px-3 py-2">{controls}</div><button type="button" onClick={demo} className="mt-2 min-h-11 w-full rounded-lg bg-action px-4 py-3 text-sm font-semibold text-action-contrast sm:hidden">{t("Замовити демо")}</button></nav></div>}</header>}
