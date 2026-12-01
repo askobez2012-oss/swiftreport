@@ -24,7 +24,7 @@ const PRINCIPLES = [
 ];
 
 const KYIV_OFFICE = {
-  name: 'Головний офіс SwiftRtport (Київ)',
+  name: 'Головний офіс SwiftReport (Київ)',
   address: 'м. Київ, вул. Велика Васильківська, 72, БЦ «Олімпійський», 8 поверх, оф. 814',
   phoneDisplay: '+380 (44) 390-45-12',
   phoneHref: 'tel:+380443904512',
@@ -43,8 +43,8 @@ export function AboutSection() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] lg:aspect-auto lg:h-full lg:min-h-[420px]">
             <ResilientImage
               src="/src/assets/images/about_team_office_1795606277958.jpg"
-              alt="Команда інженерів SwiftRtport у київському офісі"
-              fallbackLabel="Команда та інженерний центр SwiftRtport"
+              alt="Команда інженерів SwiftReport у київському офісі"
+              fallbackLabel="Команда та інженерний центр SwiftReport"
               className="h-full w-full object-cover"
             />
             <div
@@ -68,12 +68,12 @@ export function AboutSection() {
           <div>
             <p className="text-xs font-medium text-sky-200">Про нас</p>
             <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-[#F4F5F7] text-balance md:text-4xl">
-              Ми створили SwiftRtport, щоб фінансові команди аналізували бізнес, а не склеювали файли
+              Ми створили SwiftReport, щоб фінансові команди аналізували бізнес, а не склеювали файли
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#B4BAC5]">
               Більшість B2B-компаній втрачає від 4 до 8 годин щотижня на ручний експорт виписок,
               уніфікацію валют і перевірку розбіжностей між відділом продажів та бухгалтерією.
-              SwiftRtport автоматизує весь цикл підготовки управлінської звітності за 5 хвилин.
+              SwiftReport автоматизує весь цикл підготовки управлінської звітності за 5 хвилин.
             </p>
             <p className="mt-4 text-xs font-medium text-[#9CA3AF]">
               <span>ISO/IEC 27001</span>
