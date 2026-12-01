@@ -221,7 +221,27 @@ const en:Record<string,string>={
 "Марія Коваленко":"Jane Smith",
 "ТОВ «АгроЛогістик»":"Acme Logistics LLC",
 "Комплексний пілот SwiftReport":"SwiftReport integrated pilot",
-"Наприклад: BAS Бухгалтерія, HubSpot CRM, 4 банківські рахунки, щотижневий звіт Cash Flow.":"For example: BAS Accounting, HubSpot CRM, four bank accounts, weekly Cash Flow report."
+"Наприклад: BAS Бухгалтерія, HubSpot CRM, 4 банківські рахунки, щотижневий звіт Cash Flow.":"For example: BAS Accounting, HubSpot CRM, four bank accounts, weekly Cash Flow report.",
+"Консолідація фінансових даних":"Financial data consolidation",
+"Збирайте фінансові показники з облікових систем, банків і таблиць в одному узгодженому звіті.":"Consolidate financial metrics from accounting systems, banks and spreadsheets into one reconciled report.",
+"Єдиний P&L та Cash Flow":"Unified P&L and Cash Flow",
+"Звірка джерел і валют":"Source and currency reconciliation",
+"Експорт PDF та XLSX":"PDF and XLSX export",
+"Звіти для ради директорів":"Board reports",
+"Формуйте структуровані пакети управлінської звітності для керівництва та власників бізнесу.":"Create structured management reporting packs for executives and business owners.",
+"Брендовані звіти":"Branded reports",
+"Ключові KPI та динаміка":"Key KPIs and trends",
+"План-факт аналіз":"Plan vs actual analysis",
+"Контроль і звірка показників":"Metric validation and reconciliation",
+"Виявляйте розбіжності між джерелами до публікації звіту та зберігайте історію перевірок.":"Find discrepancies between sources before publishing reports and keep an audit history.",
+"Контрольні правила":"Validation rules",
+"Пошук дублів і відхилень":"Duplicate and variance detection",
+"Журнал перевірок":"Validation log",
+"Портал звітності та автоматизація":"Reporting portal and automation",
+"Надавайте командам доступ до актуальних звітів з рольовими обмеженнями та регулярним оновленням.":"Give teams access to current reports with role-based permissions and scheduled updates.",
+"Персональні панелі":"Personal dashboards",
+"Рольовий доступ":"Role-based access",
+"Автоматичне оновлення":"Automatic updates"
 };
 type Pref={theme:Theme;language:Language;setTheme:(v:Theme)=>void;setLanguage:(v:Language)=>void;t:(s:string)=>string};
 const C=createContext<Pref|null>(null);

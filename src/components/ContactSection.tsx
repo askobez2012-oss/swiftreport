@@ -161,7 +161,7 @@ export function ContactSection({
                 href="mailto:hello@swiftreport.com"
                 className="font-medium text-[#E5E7EB] hover:text-amber-300"
               >
-                hello@swiftrtport.com
+                hello@swiftreport.com
               </a>
             </p>
             <p className="mt-1 font-mono tabular-nums">{t('Пн–Пт, 09:00–18:00 (EET) · +380 (44) 390-45-12')}</p>
@@ -183,7 +183,7 @@ export function ContactSection({
                   {t('Номер звернення:')}{' '}
                   <span className="font-mono font-semibold text-amber-300">
                     {receipt.requestId}
-                  </span>
+                  </span>{' '}
                   {t('Обраний напрямок:')} <span className="text-[#F4F5F7]">{t(receipt.service)}</span>.
                 </p>
                 <p className="text-xs text-[#9CA3AF]">
@@ -277,12 +277,12 @@ export function ContactSection({
                       className="mt-2 w-full rounded-lg border border-white/10 bg-[#090A0D] px-4 py-2.5 text-sm text-[#F4F5F7] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
                     >
                       {SERVICE_MODULES.map((mod) => (
-                        <option key={mod.id} value={t(mod.title)}>
+                        <option key={mod.id} value={mod.title}>
                           {mod.title}
                         </option>
                       ))}
-                      <option value="{t('Комплексний пілот SwiftReport')}">
-                        Комплексний пілот SwiftReport
+                      <option value="Комплексний пілот SwiftReport">
+                        {t('Комплексний пілот SwiftReport')}
                       </option>
                     </select>
                   </div>
