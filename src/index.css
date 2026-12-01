@@ -12,3 +12,9 @@
 [data-theme="dark"] .bg-slate-900{background-color:#020617!important}
 [data-theme="dark"] [role="dialog"]{background-color:var(--surface)!important;color:var(--text-primary)!important}
 .tabular-nums{font-variant-numeric:tabular-nums}
+
+[data-theme="dark"] .bg-white\/95 { background-color: rgb(17 28 46 / 0.96) !important; }
+[data-theme="dark"] .text-sky-700 { color: #7DD3FC !important; }
+[data-theme="dark"] .text-emerald-700, [data-theme="dark"] .text-emerald-600 { color: #6EE7B7 !important; }
+[data-theme="dark"] .bg-sky-100 { background-color: #164E63 !important; }
+[data-theme="dark"] .ring-sky-100 { --tw-ring-color: #164E63 !important; }
