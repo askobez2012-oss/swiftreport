@@ -10,7 +10,7 @@ const AuthContext=createContext<AuthContextValue|null>(null);
 function readUsers():StoredAccount[]{try{const value=JSON.parse(localStorage.getItem(USERS_KEY)||"[]");return Array.isArray(value)?value:[]}catch{return []}}
 function writeUsers(users:StoredAccount[]){localStorage.setItem(USERS_KEY,JSON.stringify(users))}
 function profile(account:StoredAccount):AccountProfile{const {salt,passwordHash,...safe}=account;return safe}
-async function hashPassword(password:string,salt:string){if(!globalThis.crypto?.subtle)throw new Error("CRYPTO_UNAVAILABLE");const bytes=new TextEncoder().encode(salt+password);const digest=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(digest)).map(v=>v.toString(16).padStart(2,"0")).join("")}
+async function hashPassword(password:string,salt:string){if(!globalThis.crypto?.subtle)throw new Error("CRYPTO_UNAVAILABLE");const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:120000,hash:"SHA-256"},key,256);return Array.from(new Uint8Array(bits)).map(v=>v.toString(16).padStart(2,"0")).join("")}
 function makeId(){return globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random().toString(36).slice(2)}
 function persistAccount(account:StoredAccount){const users=readUsers(),index=users.findIndex(x=>x.id===account.id);if(index>=0)users[index]=account;else users.push(account);writeUsers(users)}
 export function AuthProvider({children}:{children:ReactNode}){
