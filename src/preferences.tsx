@@ -243,7 +243,13 @@ const en:Record<string,string>={
 "Рольовий доступ":"Role-based access",
 "Автоматичне оновлення":"Automatic updates",
 "Наверх":"Back to top",
-"Аналізатор CSV":"CSV Analyzer"
+"Аналізатор CSV":"CSV Analyzer",
+"Увійти":"Sign in",
+"Кабінет":"Account",
+"Вийти":"Sign out",
+"Реєстрація":"Register",
+"Збережені аналізи":"Saved analyses",
+"Особистий кабінет":"Account workspace"
 };
 type Pref={theme:Theme;language:Language;setTheme:(v:Theme)=>void;setLanguage:(v:Language)=>void;t:(s:string)=>string};
 const C=createContext<Pref|null>(null);
