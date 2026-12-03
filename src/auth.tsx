@@ -1,7 +1,7 @@
 import {createContext,useCallback,useContext,useEffect,useMemo,useState,type ReactNode} from "react";
 
 export type CalculatorSettings={reports:number;hours:number;hourlyRate:number};
-export type SavedReport={id:string;name:string;createdAt:string;rows:number;columns:number;missing:number;duplicates:number;outliers:number;summary:string};
+export type SavedReport={id:string;name:string;createdAt:string;rows:number;columns:number;missing:number;duplicates:number;outliers:number;summary:string;metrics?:{field:string;sum:number;average:number;min:number;max:number}};
 export type AccountProfile={id:string;name:string;email:string;plan:string;settings:CalculatorSettings;reports:SavedReport[];isDemo:boolean};
 type StoredAccount=AccountProfile&{salt:string;passwordHash:string};
 type AuthContextValue={user:AccountProfile|null;ready:boolean;register:(name:string,email:string,password:string)=>Promise<void>;login:(email:string,password:string)=>Promise<void>;loginDemo:()=>void;logout:()=>void;updateSettings:(settings:CalculatorSettings)=>void;saveReport:(report:Omit<SavedReport,"id"|"createdAt">)=>void;removeReport:(id:string)=>void};
