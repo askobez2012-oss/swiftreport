@@ -15,10 +15,10 @@ export function FaqSection({ onOpenDemo }: FaqSectionProps) {
           <p className="text-sm font-semibold text-accent">{t("Поширені запитання")}</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">{t("Відповіді щодо інтеграції, безпеки та запуску")}</h2>
           <p className="mt-3 text-base leading-relaxed text-secondary">{t("Зібрали ключові технічні й організаційні деталі, які найчастіше уточнюють фінансові директори, головні бухгалтери та керівники ІТ-відділів.")}</p>
-          <button type="button" onClick={() => onOpenDemo(t("Обговорити ваш сценарій на демо"))} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-page px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-slate-400 hover:bg-surface-alt">{t("Обговорити ваш сценарій на демо")}</button>
+          <button type="button" onClick={() => onOpenDemo(t("Обговорити ваш сценарій на демо"))} className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-page px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:bg-surface-alt">{t("Обговорити ваш сценарій на демо")}</button>
         </div>
         <div className="min-w-0 lg:col-span-7">
-          <div className="divide-y divide-slate-200 border-y border-line">
+          <div className="divide-y divide-line border-y border-line">
             {FAQ_ITEMS.map((item, index) => {
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
