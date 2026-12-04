@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">SwiftReport — automated reporting</title><desc id="desc">SwiftReport corporate reporting platform preview</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#123B63"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="1020" cy="80" r="250" fill="#38BDF8" opacity=".08"/><circle cx="150" cy="600" r="280" fill="#34D399" opacity=".07"/>
+<g transform="translate(88 92)"><rect width="74" height="74" rx="20" fill="url(#accent)"/><path d="M20 47V27l17 13 17-13v20" fill="none" stroke="#08243B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="51" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="44" font-weight="700">SwiftReport</text></g>
+<text x="88" y="280" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="62" font-weight="700">Reports in minutes.</text><text x="88" y="354" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="62" font-weight="700">Decisions with confidence.</text>
+<text x="90" y="414" fill="#B8D4EA" font-family="Arial,sans-serif" font-size="25">Automated financial and management reporting</text>
+<g transform="translate(780 420)"><rect width="330" height="128" rx="18" fill="#FFFFFF" opacity=".08" stroke="#9ACDEB" stroke-opacity=".25"/><rect x="24" y="24" width="58" height="80" rx="8" fill="#38BDF8" opacity=".9"/><rect x="100" y="48" width="58" height="56" rx="8" fill="#34D399" opacity=".9"/><rect x="176" y="34" width="58" height="70" rx="8" fill="#60A5FA" opacity=".9"/><path d="M255 86l24-25 20 10 20-28" fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="90" y="570" fill="#8FB5D3" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">DATA · ANALYTICS · AUTOMATION</text>
+</svg>
