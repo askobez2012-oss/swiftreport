@@ -31,3 +31,17 @@
 [role="dialog"] input{color:var(--text-primary)}
 [role="dialog"] input::placeholder{color:var(--text-muted)}
 [role="dialog"] button:focus-visible,[role="dialog"] input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Mobile layout safeguards: keep cards, dialogs and data tables inside the viewport. */
+@layer base {
+  html, body, #root { max-width: 100%; }
+  body { overflow-x: clip; }
+  main, section, header, footer, nav, [role="dialog"] { min-width: 0; }
+  h1, h2, h3, p, a, button, label { overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  [role="dialog"] { max-height: 100dvh; }
+  .back-to-top { right: .75rem; bottom: .75rem; }
+}
