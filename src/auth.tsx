@@ -22,19 +22,19 @@ function persistAccount(account:StoredAccount){const users=readUsers(),index=use
 function readSettings(value:unknown):CalculatorSettings{if(!value||typeof value!=="object")return DEFAULT_SETTINGS;const v=value as Partial<CalculatorSettings>;return{reports:Number.isFinite(v.reports)?Math.min(100,Math.max(1,Number(v.reports))):DEFAULT_SETTINGS.reports,hours:Number.isFinite(v.hours)?Math.min(20,Math.max(1,Number(v.hours))):DEFAULT_SETTINGS.hours,hourlyRate:Number.isFinite(v.hourlyRate)?Math.min(150,Math.max(10,Number(v.hourlyRate))):DEFAULT_SETTINGS.hourlyRate}}
 function readReport(id:string,value:Record<string,unknown>):SavedReport{return{id,name:String(value.name||"CSV analysis"),createdAt:String(value.createdAt||new Date().toISOString()),rows:Number(value.rows)||0,columns:Number(value.columns)||0,missing:Number(value.missing)||0,duplicates:Number(value.duplicates)||0,outliers:Number(value.outliers)||0,summary:String(value.summary||""),metrics:value.metrics&&typeof value.metrics==="object"?value.metrics as SavedReport["metrics"]:undefined}}
 async function loadCloudProfile(user:FirebaseUser,cached:AccountProfile|null,onStatus:(s:CloudSyncStatus)=>void):Promise<AccountProfile>{
- if(!firestore)throw new Error("FIRESTORE_UNAVAILABLE");
+ const db=firestore;if(!db)throw new Error("FIRESTORE_UNAVAILABLE");
  onStatus("syncing");
  const [userSnap,settingsSnap,reportsSnap]=await Promise.all([
-  getDoc(doc(firestore,"users",user.uid)),
-  getDoc(doc(firestore,"users",user.uid,"settings","calculator")),
-  getDocs(query(collection(firestore,"users",user.uid,"csvAnalyses"),orderBy("createdAt","desc"),limit(30)))
+  getDoc(doc(db,"users",user.uid)),
+  getDoc(doc(db,"users",user.uid,"settings","calculator")),
+  getDocs(query(collection(db,"users",user.uid,"csvAnalyses"),orderBy("createdAt","desc"),limit(30)))
  ]);
  const data=userSnap.data()||{},reports=reportsSnap.docs.map(item=>readReport(item.id,item.data())).slice(0,30);
  const result:AccountProfile={id:user.uid,name:user.displayName||String(data.name||cached?.name||user.email?.split("@")[0]||"Google user"),email:user.email||cached?.email||"",plan:String(data.plan||"Starter"),settings:settingsSnap.exists()?readSettings(settingsSnap.data()):cached?.settings||DEFAULT_SETTINGS,reports:reports.length?reports:cached?.reports||[],isDemo:false,isGoogle:true};
  persistAccount(stored(result));
- await setDoc(doc(firestore,"users",user.uid),{name:result.name,email:result.email,provider:"google",updatedAt:new Date().toISOString()},{merge:true});
- if(!settingsSnap.exists())await setDoc(doc(firestore,"users",user.uid,"settings","calculator"),result.settings,{merge:true});
- if(reports.length===0&&result.reports.length)await Promise.all(result.reports.slice(0,30).map(item=>setDoc(doc(firestore,"users",user.uid,"csvAnalyses",item.id),item,{merge:true})));
+ await setDoc(doc(db,"users",user.uid),{name:result.name,email:result.email,provider:"google",updatedAt:new Date().toISOString()},{merge:true});
+ if(!settingsSnap.exists())await setDoc(doc(db,"users",user.uid,"settings","calculator"),result.settings,{merge:true});
+ if(reports.length===0&&result.reports.length)await Promise.all(result.reports.slice(0,30).map(item=>setDoc(doc(db,"users",user.uid,"csvAnalyses",item.id),item,{merge:true})));
  onStatus("synced");return result;
 }
 export function AuthProvider({children}:{children:ReactNode}){
@@ -58,7 +58,7 @@ export function AuthProvider({children}:{children:ReactNode}){
  const loginGoogle=useCallback(async()=>{if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(firebaseAuth,provider)},[]);
  const logout=useCallback(()=>{try{localStorage.removeItem(SESSION_KEY)}catch{}setUser(null);setSyncStatus("local");if(firebaseAuth)void signOut(firebaseAuth).catch(error=>console.warn("Google sign-out failed:",error))},[]);
  const updateSettings=useCallback((settings:CalculatorSettings)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),updated={...account,settings};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore){setSyncStatus("syncing");void setDoc(doc(firestore,"users",user.id,"settings","calculator"),settings,{merge:true}).then(()=>setSyncStatus("synced")).catch(error=>{console.warn("Calculator settings sync failed:",error);setSyncStatus("error")})}},[user]);
- const saveReport=useCallback((report:Omit<SavedReport,"id"|"createdAt">)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),entry:SavedReport={...report,id:makeId(),createdAt:new Date().toISOString()},updated={...account,reports:[entry,...account.reports].slice(0,30)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore){setSyncStatus("syncing");void setDoc(doc(firestore,"users",user.id,"csvAnalyses",entry.id),entry).then(async()=>{const recent=await getDocs(query(collection(firestore,"users",user.id,"csvAnalyses"),orderBy("createdAt","desc"),limit(31)));await Promise.all(recent.docs.slice(30).map(item=>deleteDoc(item.ref)));setSyncStatus("synced")}).catch(error=>{console.warn("CSV history sync failed:",error);setSyncStatus("error")})}},[user]);
+ const saveReport=useCallback((report:Omit<SavedReport,"id"|"createdAt">)=>{if(!user)return;const db=firestore;const account=readUsers().find(x=>x.id===user.id)||stored(user),entry:SavedReport={...report,id:makeId(),createdAt:new Date().toISOString()},updated={...account,reports:[entry,...account.reports].slice(0,30)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&db){setSyncStatus("syncing");void setDoc(doc(db,"users",user.id,"csvAnalyses",entry.id),entry).then(async()=>{const recent=await getDocs(query(collection(db,"users",user.id,"csvAnalyses"),orderBy("createdAt","desc"),limit(31)));await Promise.all(recent.docs.slice(30).map(item=>deleteDoc(item.ref)));setSyncStatus("synced")}).catch(error=>{console.warn("CSV history sync failed:",error);setSyncStatus("error")})}},[user]);
  const removeReport=useCallback((id:string)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),updated={...account,reports:account.reports.filter(x=>x.id!==id)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore)void deleteDoc(doc(firestore,"users",user.id,"csvAnalyses",id)).then(()=>setSyncStatus("synced")).catch(error=>{console.warn("CSV history delete failed:",error);setSyncStatus("error")})},[user]);
  const value=useMemo(()=>({user,ready,firebaseAvailable:firebaseEnabled,syncStatus,register,login,loginDemo,loginGoogle,logout,updateSettings,saveReport,removeReport}),[user,ready,syncStatus,register,login,loginDemo,loginGoogle,logout,updateSettings,saveReport,removeReport]);
  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
