@@ -1,4 +1,4 @@
-import {getApp,getApps,initializeApp,type FirebaseOptions} from "firebase/app";
+import {getApp,getApps,initializeApp,type FirebaseApp,type FirebaseOptions} from "firebase/app";
 import {getAuth} from "firebase/auth";
 import {getFirestore} from "firebase/firestore";
 
@@ -11,7 +11,7 @@ const config:FirebaseOptions={
  appId:import.meta.env.VITE_FIREBASE_APP_ID,
 };
 export const firebaseEnabled=Boolean(config.apiKey&&config.authDomain&&config.projectId&&config.appId);
-let app=null;
+let app:FirebaseApp|null=null;
 try{if(firebaseEnabled)app=getApps().length?getApp():initializeApp(config)}catch(error){console.warn("Firebase initialization skipped:",error)}
 export const auth=app?getAuth(app):null;
 export const db=app?getFirestore(app):null;
