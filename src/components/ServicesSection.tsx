@@ -33,12 +33,12 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
     <section id="services" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-24">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-medium text-sky-200">Продукти та послуги</p>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#F4F5F7] text-balance md:text-4xl">
+          <p className="text-xs font-medium text-accent">Продукти та послуги</p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-primary text-balance md:text-4xl">
             Модулі автоматизації B2B-звітності
           </h2>
         </div>
-        <p className="max-w-md text-sm leading-relaxed text-[#9CA3AF]">
+        <p className="max-w-md text-sm leading-relaxed text-muted">
           Підключайте окремий модуль під нагальне завдання або запускайте комплексну систему
           управлінської аналітики для всієї компанії.
         </p>
@@ -47,27 +47,27 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
       {/* Asymmetric Bento Grid */}
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Module 01: Featured Wide Card with Interactive Report Preview */}
-        <article className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318] p-6 lg:col-span-2 lg:p-8">
+        <article className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 lg:col-span-2 lg:p-8">
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl font-semibold text-[#F4F5F7]">
-                <span className="mr-2 font-mono text-sm text-amber-300 tabular-nums">
+              <h3 className="font-display text-xl font-semibold text-primary">
+                <span className="mr-2 font-mono text-sm text-accent tabular-nums">
                   {moduleOne.index}
                 </span>
                 {moduleOne.title}
               </h3>
-              <span className="font-mono text-sm font-medium text-sky-200 tabular-nums whitespace-nowrap shrink-0">
+              <span className="font-mono text-sm font-medium text-accent tabular-nums whitespace-nowrap shrink-0">
                 {moduleOne.price}
               </span>
             </div>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#B4BAC5]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary">
               {moduleOne.summary}
             </p>
 
             {/* Interactive Report Preview + Visual */}
-            <div className="mt-6 grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-6 md:grid-cols-12 md:items-stretch">
-              <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#090A0D] md:col-span-5">
+            <div className="mt-6 grid grid-cols-1 gap-6 border-t border-line pt-6 md:grid-cols-12 md:items-stretch">
+              <div className="overflow-hidden rounded-lg border border-line bg-page md:col-span-5">
                 <ResilientImage
                   src="/src/assets/images/service_consolidation_1795606277397.jpg"
                   alt="Планшет зі зведеним фінансовим звітом P&L у SwiftReport"
@@ -76,13 +76,13 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 />
               </div>
 
-              <div className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#0D0F14] p-4 md:col-span-7">
+              <div className="flex flex-col justify-between rounded-lg border border-line bg-surface-alt p-4 md:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div
                       role="tablist"
                       aria-label="Приклад структури звіту"
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#161922] p-1"
+                      className="inline-flex items-center gap-1 rounded-lg bg-surface-alt p-1"
                     >
                       {REPORT_TABS.map((tab) => {
                         const isActive = tab.id === activeTabId;
@@ -93,10 +93,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => setActiveTabId(tab.id)}
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                               isActive
-                                ? 'bg-amber-400 text-[#090A0D]'
-                                : 'text-[#B4BAC5] hover:text-white'
+                                ? 'bg-action text-action-contrast'
+                                : 'text-secondary hover:text-primary'
                             }`}
                           >
                             {tab.label}
@@ -106,25 +106,25 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-xs text-[#9CA3AF]">{activeReport.period}</p>
+                  <p className="mt-3 text-xs text-muted">{activeReport.period}</p>
 
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-white/[0.08] text-[#9CA3AF]">
+                        <tr className="border-b border-line text-muted">
                           <th className="py-2 pr-3 font-medium">Підрозділ</th>
                           <th className="py-2 px-2 text-right font-medium">Джерело</th>
                           <th className="py-2 px-2 text-right font-medium">Факт</th>
                           <th className="py-2 pl-2 text-right font-medium">Відхилення</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/[0.06] font-mono tabular-nums">
+                      <tbody className="divide-y divide-line font-mono tabular-nums">
                         {activeReport.rows.map((row) => (
                           <tr key={row.unit}>
-                            <td className="py-2 pr-3 font-sans text-[#E5E7EB]">{row.unit}</td>
-                            <td className="py-2 px-2 text-right text-sky-200">{row.source}</td>
-                            <td className="py-2 px-2 text-right text-[#F4F5F7]">{row.fact}</td>
-                            <td className="py-2 pl-2 text-right text-emerald-200">
+                            <td className="py-2 pr-3 font-sans text-primary">{row.unit}</td>
+                            <td className="py-2 px-2 text-right text-accent">{row.source}</td>
+                            <td className="py-2 px-2 text-right text-primary">{row.fact}</td>
+                            <td className="py-2 pl-2 text-right text-positive">
                               {row.planDelta}
                             </td>
                           </tr>
@@ -137,10 +137,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-            <p className="text-xs text-[#9CA3AF]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+            <p className="text-xs text-muted">
               <span>Мультивалютна переоцінка</span>
-              <span aria-hidden="true" className="mx-2 text-white/25">
+              <span aria-hidden="true" className="mx-2 text-muted">
                 ·
               </span>
               <span>Експорт PDF / XLSX</span>
@@ -148,7 +148,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <button
               type="button"
               onClick={() => onSelectService(moduleOne.title)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4F5F7] transition-colors duration-150 hover:border-amber-400 hover:text-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-primary transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Обрати цей модуль</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -157,21 +157,21 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </article>
 
         {/* Module 02: Board Deck Card */}
-        <article className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318] p-6 lg:col-span-1">
+        <article className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 lg:col-span-1">
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
-                <span className="mr-2 font-mono text-sm text-amber-300 tabular-nums">
+              <h3 className="font-display text-lg font-semibold text-primary">
+                <span className="mr-2 font-mono text-sm text-accent tabular-nums">
                   {moduleTwo.index}
                 </span>
                 {moduleTwo.title}
               </h3>
             </div>
-            <p className="mt-1 font-mono text-xs font-medium text-sky-200 tabular-nums">
+            <p className="mt-1 font-mono text-xs font-medium text-accent tabular-nums">
               {moduleTwo.price}
             </p>
 
-            <div className="mt-4 overflow-hidden rounded-lg border border-white/[0.08] bg-[#090A0D]">
+            <div className="mt-4 overflow-hidden rounded-lg border border-line bg-page">
               <ResilientImage
                 src="/src/assets/images/service_board_deck_1795606277617.jpg"
                 alt="Підготовлений фінансовий звіт для ради директорів"
@@ -180,9 +180,9 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               />
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#B4BAC5]">{moduleTwo.summary}</p>
+            <p className="mt-4 text-sm leading-relaxed text-secondary">{moduleTwo.summary}</p>
 
-            <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4 text-xs text-[#9CA3AF]">
+            <ul className="mt-4 space-y-2 border-t border-line pt-4 text-xs text-muted">
               {moduleTwo.deliverables.map((item) => (
                 <li key={item}>— {item}</li>
               ))}
@@ -193,7 +193,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <button
               type="button"
               onClick={() => onSelectService(moduleTwo.title)}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4F5F7] transition-colors duration-150 hover:border-amber-400 hover:text-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-primary transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Обрати цей модуль</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -202,48 +202,48 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </article>
 
         {/* Module 03: Reconciliation */}
-        <article className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318] p-6 lg:col-span-1">
+        <article className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 lg:col-span-1">
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
-              <span className="mr-2 font-mono text-sm text-amber-300 tabular-nums">
+            <h3 className="font-display text-lg font-semibold text-primary">
+              <span className="mr-2 font-mono text-sm text-accent tabular-nums">
                 {moduleThree.index}
               </span>
               {moduleThree.title}
             </h3>
-            <p className="mt-1 font-mono text-xs font-medium text-sky-200 tabular-nums">
+            <p className="mt-1 font-mono text-xs font-medium text-accent tabular-nums">
               {moduleThree.price}
             </p>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#B4BAC5]">{moduleThree.summary}</p>
+            <p className="mt-4 text-sm leading-relaxed text-secondary">{moduleThree.summary}</p>
 
-            <div className="mt-5 border-t border-white/[0.08] pt-4">
-              <p className="text-xs font-medium text-[#E5E7EB]">Підтримувані джерела</p>
-              <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
+            <div className="mt-5 border-t border-line pt-4">
+              <p className="text-xs font-medium text-primary">Підтримувані джерела</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
                 <span>SAP</span>
-                <span aria-hidden="true" className="mx-1.5 text-white/25">
+                <span aria-hidden="true" className="mx-1.5 text-muted">
                   ·
                 </span>
                 <span>BAS / 1С</span>
-                <span aria-hidden="true" className="mx-1.5 text-white/25">
+                <span aria-hidden="true" className="mx-1.5 text-muted">
                   ·
                 </span>
                 <span>Odoo</span>
-                <span aria-hidden="true" className="mx-1.5 text-white/25">
+                <span aria-hidden="true" className="mx-1.5 text-muted">
                   ·
                 </span>
                 <span>HubSpot</span>
-                <span aria-hidden="true" className="mx-1.5 text-white/25">
+                <span aria-hidden="true" className="mx-1.5 text-muted">
                   ·
                 </span>
                 <span>Salesforce</span>
-                <span aria-hidden="true" className="mx-1.5 text-white/25">
+                <span aria-hidden="true" className="mx-1.5 text-muted">
                   ·
                 </span>
                 <span>Банківські API</span>
               </p>
             </div>
 
-            <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4 text-xs text-[#9CA3AF]">
+            <ul className="mt-4 space-y-2 border-t border-line pt-4 text-xs text-muted">
               {moduleThree.deliverables.map((item) => (
                 <li key={item}>— {item}</li>
               ))}
@@ -254,7 +254,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <button
               type="button"
               onClick={() => onSelectService(moduleThree.title)}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4F5F7] transition-colors duration-150 hover:border-amber-400 hover:text-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-primary transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Обрати цей модуль</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -263,33 +263,33 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </article>
 
         {/* Module 04: White-label Portals + Interactive ROI Calculator */}
-        <article className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318] p-6 lg:col-span-2 lg:p-8">
+        <article className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 lg:col-span-2 lg:p-8">
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl font-semibold text-[#F4F5F7]">
-                <span className="mr-2 font-mono text-sm text-amber-300 tabular-nums">
+              <h3 className="font-display text-xl font-semibold text-primary">
+                <span className="mr-2 font-mono text-sm text-accent tabular-nums">
                   {moduleFour.index}
                 </span>
                 {moduleFour.title}
               </h3>
-              <span className="font-mono text-sm font-medium text-sky-200 tabular-nums whitespace-nowrap shrink-0">
+              <span className="font-mono text-sm font-medium text-accent tabular-nums whitespace-nowrap shrink-0">
                 {moduleFour.price}
               </span>
             </div>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#B4BAC5]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary">
               {moduleFour.summary}
             </p>
 
             {/* Interactive Time-Savings Calculator */}
-            <div className="mt-6 grid grid-cols-1 gap-6 rounded-lg border border-white/[0.08] bg-[#0D0F14] p-5 md:grid-cols-12">
+            <div className="mt-6 grid grid-cols-1 gap-6 rounded-lg border border-line bg-surface-alt p-5 md:grid-cols-12">
               <div className="space-y-5 md:col-span-7">
                 <div>
                   <div className="flex items-center justify-between text-xs">
-                    <label htmlFor="reports-range" className="font-medium text-[#E5E7EB]">
+                    <label htmlFor="reports-range" className="font-medium text-primary">
                       Регулярних звітів на місяць
                     </label>
-                    <span className="font-mono font-semibold text-amber-300 tabular-nums">
+                    <span className="font-mono font-semibold text-accent tabular-nums">
                       {reportsPerMonth} звітів
                     </span>
                   </div>
@@ -307,10 +307,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
                 <div>
                   <div className="flex items-center justify-between text-xs">
-                    <label htmlFor="hours-range" className="font-medium text-[#E5E7EB]">
+                    <label htmlFor="hours-range" className="font-medium text-primary">
                       Середній час ручного зведення 1 звіту
                     </label>
-                    <span className="font-mono font-semibold text-sky-200 tabular-nums">
+                    <span className="font-mono font-semibold text-accent tabular-nums">
                       {hoursPerReport} год
                     </span>
                   </div>
@@ -327,18 +327,18 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between border-t border-white/[0.08] pt-4 md:col-span-5 md:border-t-0 md:border-l md:pl-6 md:pt-0">
+              <div className="flex flex-col justify-between border-t border-line pt-4 md:col-span-5 md:border-t-0 md:border-l md:pl-6 md:pt-0">
                 <div>
-                  <p className="text-xs text-[#9CA3AF]">Результат зі SwiftReport (5 хв/звіт)</p>
-                  <div className="mt-2 font-mono text-2xl font-semibold text-emerald-200 tabular-nums">
+                  <p className="text-xs text-muted">Результат зі SwiftReport (5 хв/звіт)</p>
+                  <div className="mt-2 font-mono text-2xl font-semibold text-positive tabular-nums">
                     {savedHoursMonth} год / міс
                   </div>
-                  <p className="mt-1 text-xs text-[#B4BAC5]">звільненого часу аналітиків</p>
+                  <p className="mt-1 text-xs text-secondary">звільненого часу аналітиків</p>
                 </div>
 
-                <div className="mt-4 border-t border-white/[0.06] pt-3">
-                  <p className="text-xs text-[#9CA3AF]">Орієнтовна економія бюджету</p>
-                  <p className="mt-0.5 font-mono text-base font-medium text-sky-200 tabular-nums">
+                <div className="mt-4 border-t border-line pt-3">
+                  <p className="text-xs text-muted">Орієнтовна економія бюджету</p>
+                  <p className="mt-0.5 font-mono text-base font-medium text-accent tabular-nums">
                     ~€{estimatedEurSaved.toLocaleString('uk-UA')} / міс
                   </p>
                 </div>
@@ -346,10 +346,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-            <p className="text-xs text-[#9CA3AF]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+            <p className="text-xs text-muted">
               <span>Власний домен</span>
-              <span aria-hidden="true" className="mx-2 text-white/25">
+              <span aria-hidden="true" className="mx-2 text-muted">
                 ·
               </span>
               <span>Рольовий доступ RBAC</span>
@@ -357,7 +357,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <button
               type="button"
               onClick={handleCalculatorSelect}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-400 px-4 py-2 text-xs font-semibold text-[#090A0D] transition-colors duration-150 hover:bg-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-action px-4 py-2 text-xs font-semibold text-action-contrast transition-colors duration-150 hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Передати розрахунок у заявку</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
