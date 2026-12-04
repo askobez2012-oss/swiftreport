@@ -10,7 +10,7 @@ const config:FirebaseOptions={
  messagingSenderId:import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
  appId:import.meta.env.VITE_FIREBASE_APP_ID,
 };
-export const firebaseEnabled=Boolean(config.apiKey&&config.authDomain&&config.projectId&&config.appId);
+export const firebaseEnabled=Boolean(config.apiKey&&config.authDomain&&config.projectId&&config.storageBucket&&config.messagingSenderId&&config.appId);
 let app:FirebaseApp|null=null;
 try{if(firebaseEnabled)app=getApps().length?getApp():initializeApp(config)}catch(error){console.warn("Firebase initialization skipped:",error)}
 export const auth=app?getAuth(app):null;
