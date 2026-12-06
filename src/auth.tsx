@@ -1,14 +1,14 @@
 import {createContext,useCallback,useContext,useEffect,useMemo,useState,type ReactNode} from "react";
 import {collection,deleteDoc,doc,getDoc,getDocs,limit,orderBy,query,setDoc} from "firebase/firestore";
-import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut,type User as FirebaseUser} from "firebase/auth";
+import {GithubAuthProvider,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut,type User as FirebaseUser} from "firebase/auth";
 import {auth as firebaseAuth,db as firestore,firebaseEnabled} from "./firebase";
 
 export type CalculatorSettings={reports:number;hours:number;hourlyRate:number};
 export type SavedReport={id:string;name:string;createdAt:string;rows:number;columns:number;missing:number;duplicates:number;outliers:number;summary:string;metrics?:{field:string;sum:number;average:number;min:number;max:number}};
-export type AccountProfile={id:string;name:string;email:string;plan:string;settings:CalculatorSettings;reports:SavedReport[];isDemo:boolean;isGoogle?:boolean};
+export type AccountProfile={id:string;name:string;email:string;plan:string;settings:CalculatorSettings;reports:SavedReport[];isDemo:boolean;isGoogle?:boolean;authProvider?:"google"|"github"};
 type StoredAccount=AccountProfile&{salt:string;passwordHash:string};
 export type CloudSyncStatus="local"|"syncing"|"synced"|"error";
-type AuthContextValue={user:AccountProfile|null;ready:boolean;firebaseAvailable:boolean;syncStatus:CloudSyncStatus;register:(name:string,email:string,password:string)=>Promise<void>;login:(email:string,password:string)=>Promise<void>;loginDemo:()=>void;loginGoogle:()=>Promise<void>;logout:()=>void;updateSettings:(settings:CalculatorSettings)=>void;saveReport:(report:Omit<SavedReport,"id"|"createdAt">)=>void;removeReport:(id:string)=>void};
+type AuthContextValue={user:AccountProfile|null;ready:boolean;firebaseAvailable:boolean;syncStatus:CloudSyncStatus;register:(name:string,email:string,password:string)=>Promise<void>;login:(email:string,password:string)=>Promise<void>;loginDemo:()=>void;loginGoogle:()=>Promise<void>;loginGithub:()=>Promise<void>;logout:()=>void;updateSettings:(settings:CalculatorSettings)=>void;saveReport:(report:Omit<SavedReport,"id"|"createdAt">)=>void;removeReport:(id:string)=>void};
 const USERS_KEY="swiftreport.auth.users.v1",SESSION_KEY="swiftreport.auth.session.v1";
 const DEFAULT_SETTINGS:CalculatorSettings={reports:12,hours:5,hourlyRate:32};
 const AuthContext=createContext<AuthContextValue|null>(null);
@@ -30,9 +30,10 @@ async function loadCloudProfile(user:FirebaseUser,cached:AccountProfile|null,onS
   getDocs(query(collection(db,"users",user.uid,"csvAnalyses"),orderBy("createdAt","desc"),limit(30)))
  ]);
  const data=userSnap.data()||{},reports=reportsSnap.docs.map(item=>readReport(item.id,item.data())).slice(0,30);
- const result:AccountProfile={id:user.uid,name:user.displayName||String(data.name||cached?.name||user.email?.split("@")[0]||"Google user"),email:user.email||cached?.email||"",plan:String(data.plan||"Starter"),settings:settingsSnap.exists()?readSettings(settingsSnap.data()):cached?.settings||DEFAULT_SETTINGS,reports:reports.length?reports:cached?.reports||[],isDemo:false,isGoogle:true};
+ const authProvider=user.providerData.some(item=>item.providerId==="github.com")?"github":"google";
+ const result:AccountProfile={id:user.uid,name:user.displayName||String(data.name||cached?.name||user.email?.split("@")[0]||(authProvider==="github"?"GitHub user":"Google user")),email:user.email||cached?.email||"",plan:String(data.plan||"Starter"),settings:settingsSnap.exists()?readSettings(settingsSnap.data()):cached?.settings||DEFAULT_SETTINGS,reports:reports.length?reports:cached?.reports||[],isDemo:false,isGoogle:true,authProvider};
  persistAccount(stored(result));
- await setDoc(doc(db,"users",user.uid),{name:result.name,email:result.email,provider:"google",updatedAt:new Date().toISOString()},{merge:true});
+ await setDoc(doc(db,"users",user.uid),{name:result.name,email:result.email,provider:authProvider,updatedAt:new Date().toISOString()},{merge:true});
  if(!settingsSnap.exists())await setDoc(doc(db,"users",user.uid,"settings","calculator"),result.settings,{merge:true});
  if(reports.length===0&&result.reports.length)await Promise.all(result.reports.slice(0,30).map(item=>setDoc(doc(db,"users",user.uid,"csvAnalyses",item.id),item,{merge:true})));
  onStatus("synced");return result;
@@ -47,7 +48,7 @@ export function AuthProvider({children}:{children:ReactNode}){
    const cached=readUsers().find(x=>x.id===firebaseUser.uid),local=cached?profile(cached):null;
    if(local)setUser(local);
    try{setUser(await loadCloudProfile(firebaseUser,local,setSyncStatus))}
-   catch(error){console.warn("SwiftReport Firestore sync unavailable:",error);setSyncStatus("error");setUser(local||{id:firebaseUser.uid,name:firebaseUser.displayName||"Google user",email:firebaseUser.email||"",plan:"Starter",settings:DEFAULT_SETTINGS,reports:[],isDemo:false,isGoogle:true})}
+   catch(error){console.warn("SwiftReport Firestore sync unavailable:",error);setSyncStatus("error");setUser(local||{id:firebaseUser.uid,name:firebaseUser.displayName||(firebaseUser.providerData.some(item=>item.providerId==="github.com")?"GitHub user":"Google user"),email:firebaseUser.email||"",plan:"Starter",settings:DEFAULT_SETTINGS,reports:[],isDemo:false,isGoogle:true,authProvider:firebaseUser.providerData.some(item=>item.providerId==="github.com")?"github":"google"})}
    setReady(true);
   });
   return unsubscribe;
@@ -56,11 +57,12 @@ export function AuthProvider({children}:{children:ReactNode}){
  const login=useCallback(async(email:string,password:string)=>{const normalized=email.trim().toLowerCase(),account=readUsers().find(x=>x.email===normalized);if(!account)throw new Error("INVALID_CREDENTIALS");const candidate=await hashPassword(password,account.salt);if(candidate!==account.passwordHash)throw new Error("INVALID_CREDENTIALS");localStorage.setItem(SESSION_KEY,account.id);setUser(profile(account));setSyncStatus("local")},[]);
  const loginDemo=useCallback(()=>{const email="demo@swiftreport.local";let account=readUsers().find(x=>x.email===email);if(!account){const salt=makeId();account={id:makeId(),name:"SwiftReport Demo",email,plan:"Business · Demo",settings:{reports:24,hours:4,hourlyRate:45},reports:[],isDemo:true,salt,passwordHash:""};persistAccount(account)}localStorage.setItem(SESSION_KEY,account.id);setUser(profile(account));setSyncStatus("local")},[]);
  const loginGoogle=useCallback(async()=>{if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(firebaseAuth,provider)},[]);
- const logout=useCallback(()=>{try{localStorage.removeItem(SESSION_KEY)}catch{}setUser(null);setSyncStatus("local");if(firebaseAuth)void signOut(firebaseAuth).catch(error=>console.warn("Google sign-out failed:",error))},[]);
+ const loginGithub=useCallback(async()=>{if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");const provider=new GithubAuthProvider();provider.addScope("read:user");provider.addScope("user:email");await signInWithPopup(firebaseAuth,provider)},[]);
+ const logout=useCallback(()=>{try{localStorage.removeItem(SESSION_KEY)}catch{}setUser(null);setSyncStatus("local");if(firebaseAuth)void signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out failed:",error))},[]);
  const updateSettings=useCallback((settings:CalculatorSettings)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),updated={...account,settings};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore){setSyncStatus("syncing");void setDoc(doc(firestore,"users",user.id,"settings","calculator"),settings,{merge:true}).then(()=>setSyncStatus("synced")).catch(error=>{console.warn("Calculator settings sync failed:",error);setSyncStatus("error")})}},[user]);
  const saveReport=useCallback((report:Omit<SavedReport,"id"|"createdAt">)=>{if(!user)return;const db=firestore;const account=readUsers().find(x=>x.id===user.id)||stored(user),entry:SavedReport={...report,id:makeId(),createdAt:new Date().toISOString()},updated={...account,reports:[entry,...account.reports].slice(0,30)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&db){setSyncStatus("syncing");void setDoc(doc(db,"users",user.id,"csvAnalyses",entry.id),entry).then(async()=>{const recent=await getDocs(query(collection(db,"users",user.id,"csvAnalyses"),orderBy("createdAt","desc"),limit(31)));await Promise.all(recent.docs.slice(30).map(item=>deleteDoc(item.ref)));setSyncStatus("synced")}).catch(error=>{console.warn("CSV history sync failed:",error);setSyncStatus("error")})}},[user]);
  const removeReport=useCallback((id:string)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),updated={...account,reports:account.reports.filter(x=>x.id!==id)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore)void deleteDoc(doc(firestore,"users",user.id,"csvAnalyses",id)).then(()=>setSyncStatus("synced")).catch(error=>{console.warn("CSV history delete failed:",error);setSyncStatus("error")})},[user]);
- const value=useMemo(()=>({user,ready,firebaseAvailable:firebaseEnabled,syncStatus,register,login,loginDemo,loginGoogle,logout,updateSettings,saveReport,removeReport}),[user,ready,syncStatus,register,login,loginDemo,loginGoogle,logout,updateSettings,saveReport,removeReport]);
+ const value=useMemo(()=>({user,ready,firebaseAvailable:firebaseEnabled,syncStatus,register,login,loginDemo,loginGoogle,loginGithub,logout,updateSettings,saveReport,removeReport}),[user,ready,syncStatus,register,login,loginDemo,loginGoogle,loginGithub,logout,updateSettings,saveReport,removeReport]);
  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth(){const value=useContext(AuthContext);if(!value)throw new Error("useAuth must be used within AuthProvider");return value}
