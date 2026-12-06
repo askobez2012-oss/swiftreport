@@ -16,7 +16,7 @@
 
 ## Firebase setup
 
-Створіть Firebase Web App, увімкніть Google у **Authentication → Sign-in method**, створіть базу **Cloud Firestore** і додайте змінні у `.env.local` або у Vercel Environment Variables:
+Створіть Firebase Web App, увімкніть Google і GitHub у **Authentication → Sign-in method**, створіть базу **Cloud Firestore** і додайте змінні у `.env.local` або у Vercel Environment Variables. Для production-домену додайте `swiftreport.vercel.app` у **Authentication → Settings → Authorized domains**. У GitHub OAuth App вкажіть callback URL, який Firebase показує в налаштуваннях GitHub-провайдера (зазвичай `https://<VITE_FIREBASE_AUTH_DOMAIN>/__/auth/handler`):
 
 ```dotenv
 VITE_FIREBASE_API_KEY=
