@@ -1,6 +1,6 @@
 import {createContext,useCallback,useContext,useEffect,useMemo,useState,type ReactNode} from "react";
 import {collection,deleteDoc,doc,getDoc,getDocs,limit,orderBy,query,setDoc} from "firebase/firestore";
-import {GithubAuthProvider,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut,type User as FirebaseUser} from "firebase/auth";
+import {GithubAuthProvider,GoogleAuthProvider,fetchSignInMethodsForEmail,linkWithCredential,onAuthStateChanged,signInWithPopup,signOut,type User as FirebaseUser} from "firebase/auth";
 import {auth as firebaseAuth,db as firestore,firebaseEnabled} from "./firebase";
 
 export type CalculatorSettings={reports:number;hours:number;hourlyRate:number};
@@ -57,7 +57,32 @@ export function AuthProvider({children}:{children:ReactNode}){
  const login=useCallback(async(email:string,password:string)=>{const normalized=email.trim().toLowerCase(),account=readUsers().find(x=>x.email===normalized);if(!account)throw new Error("INVALID_CREDENTIALS");const candidate=await hashPassword(password,account.salt);if(candidate!==account.passwordHash)throw new Error("INVALID_CREDENTIALS");localStorage.setItem(SESSION_KEY,account.id);setUser(profile(account));setSyncStatus("local")},[]);
  const loginDemo=useCallback(()=>{const email="demo@swiftreport.local";let account=readUsers().find(x=>x.email===email);if(!account){const salt=makeId();account={id:makeId(),name:"SwiftReport Demo",email,plan:"Business · Demo",settings:{reports:24,hours:4,hourlyRate:45},reports:[],isDemo:true,salt,passwordHash:""};persistAccount(account)}localStorage.setItem(SESSION_KEY,account.id);setUser(profile(account));setSyncStatus("local")},[]);
  const loginGoogle=useCallback(async()=>{if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(firebaseAuth,provider)},[]);
- const loginGithub=useCallback(async()=>{if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");const provider=new GithubAuthProvider();provider.addScope("read:user");provider.addScope("user:email");await signInWithPopup(firebaseAuth,provider)},[]);
+ const loginGithub=useCallback(async()=>{
+  if(!firebaseAuth)throw new Error("FIREBASE_NOT_CONFIGURED");
+  const provider=new GithubAuthProvider();
+  provider.addScope("read:user");
+  provider.addScope("user:email");
+  try{
+   await signInWithPopup(firebaseAuth,provider);
+  }catch(error){
+   const authError=error as {code?:string;message?:string;customData?:{email?:string}};
+   if(authError.code==="auth/account-exists-with-different-credential"){
+    const pendingCredential=GithubAuthProvider.credentialFromError(error as Parameters<typeof GithubAuthProvider.credentialFromError>[0]);
+    const email=authError.customData?.email;
+    if(email){
+     const methods=await fetchSignInMethodsForEmail(firebaseAuth,email);
+     if(methods.includes("google.com")&&pendingCredential){
+      const googleProvider=new GoogleAuthProvider();
+      googleProvider.setCustomParameters({login_hint:email});
+      const result=await signInWithPopup(firebaseAuth,googleProvider);
+      await linkWithCredential(result.user,pendingCredential);
+      return;
+     }
+    }
+   }
+   throw error;
+  }
+ },[]);
  const logout=useCallback(()=>{try{localStorage.removeItem(SESSION_KEY)}catch{}setUser(null);setSyncStatus("local");if(firebaseAuth)void signOut(firebaseAuth).catch(error=>console.warn("Firebase sign-out failed:",error))},[]);
  const updateSettings=useCallback((settings:CalculatorSettings)=>{if(!user)return;const account=readUsers().find(x=>x.id===user.id)||stored(user),updated={...account,settings};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&firestore){setSyncStatus("syncing");void setDoc(doc(firestore,"users",user.id,"settings","calculator"),settings,{merge:true}).then(()=>setSyncStatus("synced")).catch(error=>{console.warn("Calculator settings sync failed:",error);setSyncStatus("error")})}},[user]);
  const saveReport=useCallback((report:Omit<SavedReport,"id"|"createdAt">)=>{if(!user)return;const db=firestore;const account=readUsers().find(x=>x.id===user.id)||stored(user),entry:SavedReport={...report,id:makeId(),createdAt:new Date().toISOString()},updated={...account,reports:[entry,...account.reports].slice(0,30)};persistAccount(updated);setUser(profile(updated));if(user.isGoogle&&db){setSyncStatus("syncing");void setDoc(doc(db,"users",user.id,"csvAnalyses",entry.id),entry).then(async()=>{const recent=await getDocs(query(collection(db,"users",user.id,"csvAnalyses"),orderBy("createdAt","desc"),limit(31)));await Promise.all(recent.docs.slice(30).map(item=>deleteDoc(item.ref)));setSyncStatus("synced")}).catch(error=>{console.warn("CSV history sync failed:",error);setSyncStatus("error")})}},[user]);
