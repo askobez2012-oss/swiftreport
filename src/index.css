@@ -196,3 +196,22 @@
   .hero-report-kpi strong { font-size: 11px; }
   .hero-report-label, .hero-report-positive { font-size: 9px; }
 }
+
+
+/* Restore the original office photography while retaining the new blue hero treatment. */
+.hero-photo-frame {
+  border: 1px solid rgb(255 255 255 / .32);
+  background: rgb(15 23 42 / .22);
+  box-shadow: 0 28px 76px rgb(15 23 42 / .28), 0 0 0 1px rgb(255 255 255 / .08);
+}
+.hero-photo-frame > img,
+.hero-photo-frame [role="img"] {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+[data-theme="dark"] .hero-photo-frame {
+  border-color: rgb(148 163 184 / .3);
+  box-shadow: 0 28px 76px rgb(0 0 0 / .4), 0 0 0 1px rgb(148 163 184 / .08);
+}
