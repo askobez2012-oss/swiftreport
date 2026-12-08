@@ -47,17 +47,15 @@
 }
 
 
-/* Hero: layered B2B reporting backdrop with theme-aware contrast. */
+/* Hero: restrained Dark FinTech visual system with a masked 45-degree architectural grid. */
 .hero-shell {
-  --hero-grid: rgb(148 163 184 / .14);
-  --hero-foreground: #17243b;
+  --hero-foreground: #0F172A;
   --hero-muted: #475569;
-  --hero-accent: #075985;
-  --hero-line: rgb(71 85 105 / .2);
+  --hero-accent: #1D4ED8;
+  --hero-line: rgb(15 23 42 / .12);
   color: var(--hero-foreground);
-  background:
-    radial-gradient(ellipse 42rem 30rem at 78% 37%, rgb(148 163 184 / .22), transparent 72%),
-    linear-gradient(118deg, #f8fafc 0%, #e8eef5 48%, #dce6f1 100%);
+  background: linear-gradient(125deg, #F8FAFC 0%, #F1F5F9 100%);
+  border-bottom: 1px solid rgb(15 23 42 / .10);
 }
 .hero-shell::before {
   position: absolute;
@@ -65,57 +63,71 @@
   z-index: -1;
   content: "";
   pointer-events: none;
-  opacity: .8;
   background-image:
-    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(135deg, transparent 0 49.85%, var(--hero-grid) 50%, transparent 50.15%);
-  background-size: 48px 48px, 48px 48px, 96px 96px;
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .72) 72%, transparent 100%);
+    repeating-linear-gradient(45deg, rgb(15 23 42 / .04) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(-45deg, rgb(15 23 42 / .04) 0 1px, transparent 1px 40px);
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 62% 44%, #000 12%, rgb(0 0 0 / .72) 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 88% at 62% 44%, #000 12%, rgb(0 0 0 / .72) 52%, transparent 100%);
 }
 .hero-shell::after {
   position: absolute;
   z-index: -1;
-  top: 4%;
-  right: -12rem;
-  width: min(72vw, 70rem);
-  height: 78%;
+  inset: auto 0 0;
+  height: 1px;
   content: "";
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgb(56 189 248 / .17), rgb(59 130 246 / .07) 38%, transparent 72%);
-  filter: blur(12px);
+  background: rgb(15 23 42 / .10);
 }
 .hero-eyebrow { color: var(--hero-accent); }
 .hero-title { color: var(--hero-foreground); text-wrap: balance; }
 .hero-copy { color: var(--hero-muted); }
-.hero-secondary-action { color: var(--hero-foreground); }
-.hero-secondary-action:hover { color: var(--hero-accent); }
+.hero-secondary-action {
+  border: 1px solid rgb(71 85 105 / .42);
+  color: var(--hero-foreground);
+}
+.hero-secondary-action:hover {
+  border-color: #2563EB;
+  color: #1D4ED8;
+  background: rgb(37 99 235 / .04);
+}
 .hero-visual {
-  border-color: rgb(100 116 139 / .28);
-  background: #0b1730;
-  box-shadow: 0 24px 70px rgb(15 23 42 / .2), 0 4px 14px rgb(15 23 42 / .1);
+  border-color: rgb(100 116 139 / .3);
+  background: #0B1220;
+  box-shadow: 0 20px 54px rgb(15 23 42 / .16), 0 2px 8px rgb(15 23 42 / .06);
 }
 .hero-kpis { border-color: var(--hero-line); }
 .hero-kpi-value, .hero-kpi-label { color: var(--hero-foreground); }
 .hero-kpi-detail { color: var(--hero-muted); }
 
 [data-theme="dark"] .hero-shell {
-  --hero-grid: rgb(148 163 184 / .12);
-  --hero-foreground: #f8fafc;
-  --hero-muted: #cbd5e1;
-  --hero-accent: #7dd3fc;
-  --hero-line: rgb(148 163 184 / .24);
-  background:
-    radial-gradient(ellipse 38rem 32rem at 77% 40%, rgb(37 99 235 / .3), transparent 72%),
-    radial-gradient(ellipse 24rem 20rem at 92% 8%, rgb(56 189 248 / .12), transparent 75%),
-    linear-gradient(112deg, #070d1f 0%, #111e3d 54%, #162955 100%);
+  --hero-foreground: #F8FAFC;
+  --hero-muted: #CBD5E1;
+  --hero-accent: #93C5FD;
+  --hero-line: rgb(148 163 184 / .12);
+  color: var(--hero-foreground);
+  background: linear-gradient(125deg, #090D16 0%, #0F172A 100%);
+  border-bottom: 1px solid rgb(148 163 184 / .12);
 }
-[data-theme="dark"] .hero-shell::after {
-  background: radial-gradient(ellipse at center, rgb(59 130 246 / .2), rgb(56 189 248 / .08) 42%, transparent 72%);
+[data-theme="dark"] .hero-shell::before {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(148 163 184 / .06) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(-45deg, rgb(148 163 184 / .06) 0 1px, transparent 1px 40px);
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 62% 44%, #000 12%, rgb(0 0 0 / .72) 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 88% at 62% 44%, #000 12%, rgb(0 0 0 / .72) 52%, transparent 100%);
+}
+[data-theme="dark"] .hero-shell::after { background: rgb(148 163 184 / .12); }
+[data-theme="dark"] .hero-secondary-action {
+  border-color: rgb(148 163 184 / .36);
+  color: #E2E8F0;
+}
+[data-theme="dark"] .hero-secondary-action:hover {
+  border-color: #60A5FA;
+  color: #BFDBFE;
+  background: rgb(37 99 235 / .10);
 }
 [data-theme="dark"] .hero-visual {
-  border-color: rgb(148 163 184 / .3);
-  box-shadow: 0 28px 80px rgb(2 6 23 / .48), 0 0 48px rgb(37 99 235 / .12);
+  border-color: rgb(148 163 184 / .22);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .3);
 }
 @media (max-width: 480px) {
   .hero-shell { padding-top: 2rem; }
@@ -123,4 +135,9 @@
   .hero-title { font-size: clamp(2rem, 10vw, 2.65rem); line-height: 1.08; }
   .hero-visual { border-radius: 1rem; }
   .hero-kpis { margin-top: 2rem; }
+  .hero-secondary-action { padding-inline: .75rem; }
+}
+@media (min-width: 375px) and (max-width: 419px) {
+  .hero-shell .hero-content > .grid { gap: 1.5rem; }
+  .hero-shell .hero-content button { width: 100%; }
 }
