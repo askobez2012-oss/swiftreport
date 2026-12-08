@@ -288,7 +288,7 @@
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero-content { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .hero-shell .grid.lg\\:grid-cols-2 { gap: 1.75rem; }
+  .hero-shell .hero-content > .grid { gap: 1.75rem; }
 }
 @media (max-width: 640px) {
   .hero-shell { padding-top: 2rem; }
