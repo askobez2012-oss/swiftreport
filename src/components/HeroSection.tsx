@@ -21,7 +21,7 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
             <h1 className="hero-title mt-5 max-w-2xl break-words font-display text-[clamp(2rem,7vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight">{t("Звіт за 5 хвилин замість 5 годин")}</h1>
             <p className="hero-copy mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{t("SwiftReport автоматично підключається до ваших ERP, CRM, банківських виписок і таблиць, звіряє розбіжності та формує готові фінансові й управлінські звіти для керівництва.")}</p>
             <div className="mt-8 flex flex-col items-stretch gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center">
-              <button type="button" onClick={handlePrimaryAction} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-300">
+              <button type="button" onClick={handlePrimaryAction} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
                 <span>{t("Отримати тестовий звіт")}</span><ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a href="#calculator" onClick={(event) => { if (onScrollToCalculator) { event.preventDefault(); onScrollToCalculator(); } }} className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-semibold transition-colors">{t("Переглянути калькулятор економії")}</a>
