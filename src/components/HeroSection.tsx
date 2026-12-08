@@ -24,15 +24,15 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
         preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient id="hero-wave-steel" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--hero-wave-start)" stopOpacity=".18" />
-            <stop offset="48%" stopColor="var(--hero-wave-mid)" stopOpacity=".9" />
-            <stop offset="100%" stopColor="var(--hero-wave-end)" stopOpacity=".12" />
+          <linearGradient id="hero-wave-steel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--hero-wave-start)" stopOpacity=".9" />
+            <stop offset="52%" stopColor="var(--hero-wave-mid)" stopOpacity="1" />
+            <stop offset="100%" stopColor="var(--hero-wave-end)" stopOpacity=".9" />
           </linearGradient>
           <linearGradient id="hero-wave-silver" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--hero-wave-end)" stopOpacity=".08" />
-            <stop offset="55%" stopColor="var(--hero-wave-mid)" stopOpacity=".85" />
-            <stop offset="100%" stopColor="var(--hero-wave-start)" stopOpacity=".14" />
+            <stop offset="0%" stopColor="var(--hero-wave-end)" stopOpacity=".9" />
+            <stop offset="48%" stopColor="var(--hero-wave-mid)" stopOpacity="1" />
+            <stop offset="100%" stopColor="var(--hero-wave-start)" stopOpacity=".9" />
           </linearGradient>
         </defs>
         <g className="hero-wave hero-wave-one">
@@ -46,6 +46,9 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
         </g>
         <g className="hero-wave hero-wave-four">
           <path d="M-100 610 C250 360 440 330 720 455 S1150 650 1550 390" />
+        </g>
+        <g className="hero-wave hero-wave-five">
+          <path d="M-120 175 C220 420 430 420 700 235 S1120 60 1560 265" />
         </g>
       </svg>
       <div className="hero-content relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
