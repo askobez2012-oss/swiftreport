@@ -16,6 +16,38 @@ export function HeroSection({ onStartTrial, onOpenDemo, onScrollToCalculator }: 
 
   return (
     <section id="top" className="hero-shell relative isolate w-full scroll-mt-20 overflow-hidden pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-20">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        className="hero-light-arcs pointer-events-none absolute inset-0 z-0 h-full w-full"
+        viewBox="0 0 1440 700"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="hero-wave-steel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--hero-wave-start)" stopOpacity=".18" />
+            <stop offset="48%" stopColor="var(--hero-wave-mid)" stopOpacity=".9" />
+            <stop offset="100%" stopColor="var(--hero-wave-end)" stopOpacity=".12" />
+          </linearGradient>
+          <linearGradient id="hero-wave-silver" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--hero-wave-end)" stopOpacity=".08" />
+            <stop offset="55%" stopColor="var(--hero-wave-mid)" stopOpacity=".85" />
+            <stop offset="100%" stopColor="var(--hero-wave-start)" stopOpacity=".14" />
+          </linearGradient>
+        </defs>
+        <g className="hero-wave hero-wave-one">
+          <path d="M-120 390 C180 110 360 150 610 340 S1050 590 1560 230" />
+        </g>
+        <g className="hero-wave hero-wave-two">
+          <path d="M-100 500 C210 230 420 205 670 360 S1110 570 1540 330" />
+        </g>
+        <g className="hero-wave hero-wave-three">
+          <path d="M-140 260 C180 500 410 510 690 300 S1120 110 1580 440" />
+        </g>
+        <g className="hero-wave hero-wave-four">
+          <path d="M-100 610 C250 360 440 330 720 455 S1150 650 1550 390" />
+        </g>
+      </svg>
       <div className="hero-content relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
           <div className="min-w-0">
