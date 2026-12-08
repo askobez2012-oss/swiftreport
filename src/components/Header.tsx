@@ -54,7 +54,7 @@ export function Header({ onRequestDemo, onOpenAuth, onOpenAccount }: HeaderProps
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/75 text-primary shadow-[0_4px_24px_rgb(15_23_42/.04)] backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-40 border-b border-line/70 text-primary shadow-[0_4px_24px_rgb(15_23_42/.04)]">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <a href="#top" className="shrink-0 font-display text-lg font-extrabold tracking-tight text-primary">SwiftReport</a>
         <nav aria-label={t("Головна навігація")} className="hidden min-w-0 items-center gap-2 text-[12px] font-medium text-secondary min-[1180px]:flex xl:gap-3 2xl:gap-4 2xl:text-[13px]">
