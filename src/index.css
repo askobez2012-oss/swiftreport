@@ -228,3 +228,65 @@
 @media (max-width: 390px) {
   .hero-kpi-card { padding: .9rem; }
 }
+
+
+/* Slow, low-contrast SVG light ribbons; kept below all Hero content. */
+.hero-shell {
+  --hero-wave-start: #9BBBD5;
+  --hero-wave-mid: #5B8DB8;
+  --hero-wave-end: #CBD9E6;
+}
+.hero-light-arcs {
+  overflow: hidden;
+  opacity: .78;
+}
+.hero-wave {
+  fill: none;
+  stroke: url(#hero-wave-steel);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24 18;
+  animation: hero-wave-drift 16s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hero-wave path {
+  stroke: inherit;
+  filter: drop-shadow(0 0 9px rgb(91 141 184 / .16));
+  animation: hero-wave-flow 17s linear infinite;
+}
+.hero-wave-one { stroke-width: 10; opacity: .12; animation-duration: 16s; }
+.hero-wave-two { stroke: url(#hero-wave-silver); stroke-width: 5; opacity: .16; animation-duration: 14s; animation-delay: -5s; }
+.hero-wave-three { stroke-width: 7; opacity: .1; animation-duration: 18s; animation-delay: -8s; }
+.hero-wave-four { stroke: url(#hero-wave-silver); stroke-width: 3; opacity: .14; animation-duration: 15s; animation-delay: -3s; }
+.hero-wave-two path { animation-duration: 19s; animation-direction: reverse; }
+.hero-wave-three path { animation-duration: 16s; }
+.hero-wave-four path { animation-duration: 21s; animation-direction: reverse; }
+@keyframes hero-wave-drift {
+  0% { transform: translate3d(-1.2%, -1.1%, 0) rotate(-.45deg); }
+  100% { transform: translate3d(1.4%, 1.2%, 0) rotate(.5deg); }
+}
+@keyframes hero-wave-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -420; }
+}
+[data-theme="dark"] .hero-shell {
+  --hero-wave-start: #AFC8DC;
+  --hero-wave-mid: #75A9D0;
+  --hero-wave-end: #D8E4EE;
+}
+[data-theme="dark"] .hero-light-arcs { opacity: .9; }
+[data-theme="dark"] .hero-wave-one { opacity: .16; }
+[data-theme="dark"] .hero-wave-two { opacity: .18; }
+[data-theme="dark"] .hero-wave-three { opacity: .13; }
+[data-theme="dark"] .hero-wave-four { opacity: .15; }
+[data-theme="dark"] .hero-wave path { filter: drop-shadow(0 0 11px rgb(117 169 208 / .2)); }
+@media (max-width: 640px) {
+  .hero-light-arcs { opacity: .62; }
+  .hero-wave { stroke-dasharray: 18 22; }
+  .hero-wave-one, .hero-wave-two, .hero-wave-three, .hero-wave-four { stroke-width: 4; }
+  [data-theme="dark"] .hero-light-arcs { opacity: .76; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave, .hero-wave path { animation: none !important; }
+}
