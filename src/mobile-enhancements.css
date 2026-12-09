@@ -1,0 +1,55 @@
+/* Smooth in-page navigation and responsive safeguards. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+main section[id],
+main [id].scroll-mt-20 {
+  scroll-margin-top: 5.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-section,
+  .reveal-section.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 767px) {
+  html, body, #root { width: 100%; max-width: 100%; }
+  body { overflow-x: clip; }
+  main, main > section, main section > div { min-width: 0; max-width: 100%; }
+  main section { scroll-margin-top: 4.75rem; }
+  button, [role="button"], input[type="file"] + label {
+    min-height: 44px;
+  }
+  .site-header button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .back-to-top {
+    min-height: 44px;
+    min-width: 44px;
+    right: .75rem;
+    bottom: .75rem;
+  }
+  .hero-content, .hero-kpis, .hero-visual-wrap { min-width: 0; }
+  .hero-kpi-card { overflow-wrap: anywhere; }
+  .overflow-x-auto {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .overflow-x-auto table { width: max-content; min-width: 100%; }
+}
+@media (max-width: 390px) {
+  .site-header > div { padding-left: .75rem; padding-right: .75rem; }
+  .hero-content { padding-left: .875rem; padding-right: .875rem; }
+  .back-to-top { padding: .7rem; }
+  .back-to-top span { display: none; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .site-header nav { gap: .25rem; }
+  main section > .mx-auto { min-width: 0; }
+}
