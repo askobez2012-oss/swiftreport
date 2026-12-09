@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Download, FileSpreadsheet, Upload, Copy, Sparkles, Sun, Moon } from "lucide-react";
 import { usePreferences } from "../preferences";
 import { useAuth } from "../auth";
@@ -101,6 +101,13 @@ export function CsvAnalyzer() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [calculatorRevision, setCalculatorRevision] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => setCalculatorRevision((revision) => revision + 1);
+    window.addEventListener("swiftreport:calculator-updated", refresh);
+    return () => window.removeEventListener("swiftreport:calculator-updated", refresh);
+  }, []);
 
   const labels = en ? {
     title: "SwiftReport CSV Analyzer",
@@ -236,7 +243,7 @@ export function CsvAnalyzer() {
         tone: "neutral",
       },
     ];
-  }, [en, labels, metrics, report, user]);
+  }, [en, labels, metrics, report, user, calculatorRevision]);
 
   const copySummary = async () => {
     const text = [
@@ -422,7 +429,7 @@ export function CsvAnalyzer() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center rounded-full border border-line bg-surface-alt px-3 py-1.5 text-xs font-medium text-secondary">{report ? labels.sourceCsv : labels.sourceCalc}</span>
+          <span className="inline-flex items-center rounded-full border border-line bg-surface-alt px-3 py-1.5 text-xs font-medium text-secondary">{report && metrics ? labels.sourceCsv : labels.sourceCalc}</span>
           <button type="button" onClick={copySummary} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-contrast hover:opacity-90">
             <Copy className="h-4 w-4" aria-hidden="true" />{copied ? labels.copied : labels.copy}
           </button>
