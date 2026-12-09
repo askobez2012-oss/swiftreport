@@ -102,6 +102,7 @@ export function CsvAnalyzer() {
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [calculatorRevision, setCalculatorRevision] = useState(0);
+  const [printGeneratedAt, setPrintGeneratedAt] = useState("");
 
   useEffect(() => {
     const refresh = () => setCalculatorRevision((revision) => revision + 1);
@@ -124,6 +125,7 @@ export function CsvAnalyzer() {
     copy: "Copy executive summary", copied: "Summary copied", insight: "Finding", action: "Recommended action",
     quality: "Data quality", performance: "Key metric", volatility: "Variability", nextStep: "Business priority",
     noData: "No analysis data yet. Upload a CSV or adjust the savings calculator to generate recommendations.",
+    printReport: "Download Report (PDF / Print)", exportSummary: "Export CSV",
     light: "Light", dark: "Dark", local: "Analysis is performed in your browser; no external AI service receives your file.",
   } : {
     title: "SwiftReport CSV Analyzer",
@@ -140,6 +142,7 @@ export function CsvAnalyzer() {
     copy: "Скопіювати резюме", copied: "Резюме скопійовано", insight: "Висновок", action: "Рекомендована дія",
     quality: "Якість даних", performance: "Ключовий показник", volatility: "Варіативність", nextStep: "Пріоритет бізнесу",
     noData: "Даних для аналізу поки немає. Завантажте CSV або змініть параметри калькулятора.",
+    printReport: "Завантажити звіт (PDF / Друк)", exportSummary: "Експорт у CSV",
     light: "Світла", dark: "Темна", local: "Аналіз виконується у браузері; файл не передається зовнішньому AI-сервісу.",
   };
 
@@ -152,6 +155,13 @@ export function CsvAnalyzer() {
       max: Math.max(...values),
     } : null;
   }, [report]);
+
+  const calculatorSettings = user?.settings;
+  const calculatorReports = calculatorSettings?.reports ?? readStoredNumber("calculator.reports", 12);
+  const calculatorHours = calculatorSettings?.hours ?? readStoredNumber("calculator.hours", 5);
+  const calculatorHourlyRate = calculatorSettings?.hourlyRate ?? readStoredNumber("calculator.hourlyRate", 32);
+  const calculatorSavedHours = Math.max(0, calculatorReports * calculatorHours - Math.max(1 / 6, calculatorReports * 5 / 60));
+  const calculatorSavings = calculatorSavedHours * calculatorHourlyRate;
 
   const summary = report
     ? (report.missing || report.duplicates || report.outliers.length
@@ -331,6 +341,47 @@ export function CsvAnalyzer() {
     save("swiftreport-analysis.csv", rows.map((row) => row.map((value) => '"' + value.replace(/"/g, '""') + '"').join(",")).join("\n"), "text/csv;charset=utf-8");
   };
 
+  const exportExecutiveCsv = () => {
+    const escape = (value: string | number) => {
+      const text = String(value);
+      const safe = /^[=+@-]/.test(text) ? "'" + text : text;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    const rows: Array<Array<string | number>> = [
+      ["SwiftReport", en ? "Management report" : "Управлінський звіт"],
+      [en ? "Generated at" : "Дата формування", new Date().toLocaleString(en ? "en-US" : "uk-UA")],
+      [en ? "Prepared for" : "Підготував", user ? [user.name, user.email].filter(Boolean).join(" · ") : (en ? "Guest" : "Гість")],
+      [],
+      [en ? "CSV analysis" : "Аналіз CSV", en ? "Value" : "Значення"],
+      [en ? "Source file" : "Файл-джерело", report ? name : (en ? "No CSV uploaded" : "CSV не завантажено")],
+      [labels.rows, report ? report.rows.length : 0],
+      [labels.cols, report ? report.headers.length : 0],
+      [labels.missing, report ? report.missing : 0],
+      [labels.dupes, report ? report.duplicates : 0],
+      [labels.outliers, report ? report.outliers.length : 0],
+      ...(metrics ? [[labels.performance, report?.metricField ?? ""], [labels.sum, metrics.sum], [labels.avg, metrics.avg], [labels.min, metrics.min], [labels.max, metrics.max]] as Array<Array<string | number>> : []),
+      [],
+      [en ? "Savings calculator" : "Калькулятор економії", en ? "Value" : "Значення"],
+      [en ? "Reports per month" : "Звітів на місяць", calculatorReports],
+      [en ? "Hours per report" : "Годин на звіт", calculatorHours],
+      [en ? "Hourly rate (€)" : "Вартість години (€)", calculatorHourlyRate],
+      [en ? "Hours saved monthly" : "Заощаджено годин на місяць", Number(calculatorSavedHours.toFixed(2))],
+      [en ? "Estimated monthly savings (€)" : "Орієнтовна економія на місяць (€)", Number(calculatorSavings.toFixed(2))],
+      [],
+      [labels.aiTitle],
+      ...insights.flatMap((item) => [[item.title], [labels.insight, item.finding], [labels.action, item.recommendation]]),
+    ];
+    const csv = rows.map((row) => row.map(escape).join(",")).join("\r\n");
+    const date = new Date();
+    const datePart = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+    save("swiftreport-summary-" + datePart + ".csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
+  };
+
+  const printReport = () => {
+    setPrintGeneratedAt(new Date().toLocaleString(en ? "en-US" : "uk-UA", { dateStyle: "long", timeStyle: "short" }));
+    window.setTimeout(() => window.print(), 80);
+  };
+
   return (
     <section id="csv-analyzer" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
       <div className="max-w-3xl">
@@ -428,6 +479,15 @@ export function CsvAnalyzer() {
           </div>
         </div>
 
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <button type="button" onClick={printReport} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-4 py-3 text-sm font-semibold text-action-contrast hover:opacity-90">
+            <Download className="h-4 w-4" aria-hidden="true" />{labels.printReport}
+          </button>
+          <button type="button" onClick={exportExecutiveCsv} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-4 py-3 text-sm font-semibold text-primary hover:bg-surface-alt">
+            <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />{labels.exportSummary}
+          </button>
+        </div>
+
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center rounded-full border border-line bg-surface-alt px-3 py-1.5 text-xs font-medium text-secondary">{report && metrics ? labels.sourceCsv : labels.sourceCalc}</span>
           <button type="button" onClick={copySummary} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-contrast hover:opacity-90">
@@ -451,6 +511,40 @@ export function CsvAnalyzer() {
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">{labels.local}</p>
       </section>
+      <div className="print-report" aria-hidden="true">
+        <header className="print-report-header">
+          <strong className="print-report-brand">SwiftReport</strong>
+          <div>{en ? "Management report" : "Управлінський звіт"}</div>
+          <p>{en ? "Generated" : "Сформовано"}: {printGeneratedAt || new Date().toLocaleString(en ? "en-US" : "uk-UA", { dateStyle: "long", timeStyle: "short" })}</p>
+          <p>{en ? "Prepared for" : "Користувач"}: {user ? [user.name, user.email].filter(Boolean).join(" · ") : (en ? "Guest" : "Гість")}</p>
+        </header>
+        <h2>{en ? "Management summary" : "Зведені показники"}</h2>
+        <table className="print-report-table"><tbody>
+          <tr><th colSpan={2}>{en ? "CSV analysis" : "Аналіз CSV"}</th></tr>
+          <tr><td>{en ? "Source file" : "Файл-джерело"}</td><td>{report ? name : (en ? "No CSV uploaded" : "CSV не завантажено")}</td></tr>
+          <tr><td>{labels.rows}</td><td>{report?.rows.length ?? 0}</td></tr>
+          <tr><td>{labels.cols}</td><td>{report?.headers.length ?? 0}</td></tr>
+          <tr><td>{labels.missing}</td><td>{report?.missing ?? 0}</td></tr>
+          <tr><td>{labels.dupes}</td><td>{report?.duplicates ?? 0}</td></tr>
+          <tr><td>{labels.outliers}</td><td>{report?.outliers.length ?? 0}</td></tr>
+          {metrics && <><tr><td>{labels.performance}</td><td>{report?.metricField || "—"}</td></tr>
+            <tr><td>{labels.sum}</td><td>{format(metrics.sum)}</td></tr><tr><td>{labels.avg}</td><td>{format(metrics.avg)}</td></tr>
+            <tr><td>{labels.min}</td><td>{format(metrics.min)}</td></tr><tr><td>{labels.max}</td><td>{format(metrics.max)}</td></tr></>}
+          <tr><th colSpan={2}>{en ? "Savings calculator" : "Калькулятор економії"}</th></tr>
+          <tr><td>{en ? "Reports per month" : "Звітів на місяць"}</td><td>{calculatorReports}</td></tr>
+          <tr><td>{en ? "Hours per report" : "Годин на звіт"}</td><td>{calculatorHours}</td></tr>
+          <tr><td>{en ? "Hourly rate (€)" : "Вартість години (€)"}</td><td>{format(calculatorHourlyRate)}</td></tr>
+          <tr><td>{en ? "Hours saved monthly" : "Заощаджено годин на місяць"}</td><td>{format(calculatorSavedHours)}</td></tr>
+          <tr><td>{en ? "Estimated monthly savings (€)" : "Орієнтовна економія на місяць (€)"}</td><td>{format(calculatorSavings)}</td></tr>
+        </tbody></table>
+        <h2>{labels.aiTitle}</h2>
+        <div className="print-insights">{insights.map((item) => <article key={item.title}>
+          <h3>{item.title}</h3><p><strong>{labels.insight}: </strong>{item.finding}</p>
+          <p><strong>{labels.action}: </strong>{item.recommendation}</p>
+        </article>)}</div>
+        {report && <p className="print-report-note">{labels.summary}: {summary}</p>}
+      </div>
+
     </section>
   );
 }
