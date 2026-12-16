@@ -15,6 +15,7 @@ import { PreferencesProvider, usePreferences } from "./preferences";
 import { AuthProvider, useAuth } from "./auth";
 import { AuthModal } from "./components/AuthModal";
 import { AccountPanel } from "./components/AccountPanel";
+import { AiAssistantWidget } from "./components/AiAssistantWidget";
 
 function AuthNoticeBanner() {
   const { language } = usePreferences();
@@ -102,6 +103,7 @@ function LandingPage() {
       <AccountPanel isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
       <AuthNoticeBanner />
       <PageEnhancements />
+      <AiAssistantWidget />
     </div>
   );
 }
