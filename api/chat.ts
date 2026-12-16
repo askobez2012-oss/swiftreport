@@ -12,23 +12,51 @@ function sendError(res: VercelResponse, status: number, uk: string, en: string) 
   return res.status(status).json({ error: uk, error_en: en });
 }
 
-const openRouterModels = [
-  "openrouter/free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemma-3-27b-it:free",
-];
 const retryableOpenRouterStatuses = new Set([404, 429, 503]);
 
-async function readProviderError(response: Response): Promise<string> {
+type OpenRouterCatalogModel = {
+  id?: unknown;
+  pricing?: { prompt?: unknown; completion?: unknown; request?: unknown };
+  endpoints?: unknown;
+  architecture?: { output_modalities?: unknown };
+};
+
+async function getFreeChatModels(): Promise<string[]> {
+  const response = await fetch("https://openrouter.ai/api/v1/models");
   const raw = await response.text();
-  if (!raw) return response.statusText || "No error details provided";
-  try {
-    const data = JSON.parse(raw);
-    const message = data?.error?.message || data?.message || data?.error?.metadata?.raw;
-    return String(message || raw).slice(0, 1000);
-  } catch {
-    return raw.slice(0, 1000);
+  if (!response.ok) {
+    const detail = `HTTP ${response.status}: ${raw}`;
+    console.error("OpenRouter models API error:", detail);
+    throw new Error(`OpenRouter models API error: ${detail}`);
   }
+
+  let catalog: { data?: OpenRouterCatalogModel[] };
+  try {
+    catalog = JSON.parse(raw);
+  } catch {
+    console.error("OpenRouter models API returned invalid JSON:", raw);
+    throw new Error(`OpenRouter models API returned invalid JSON: ${raw}`);
+  }
+
+  const freeChatModels = (Array.isArray(catalog.data) ? catalog.data : [])
+    .filter((model) => {
+      const endpoints = Array.isArray(model.endpoints) ? model.endpoints : [];
+      const modalities = Array.isArray(model.architecture?.output_modalities) ? model.architecture.output_modalities : [];
+      return typeof model.id === "string"
+        && model.pricing?.prompt === "0"
+        && model.pricing?.completion === "0"
+        && (!model.pricing.request || model.pricing.request === "0")
+        && endpoints.includes("/api/v1/chat/completions")
+        && modalities.includes("text");
+    })
+    .map((model) => model.id as string);
+
+  const prioritized = [
+    ...freeChatModels.filter((id) => id === "openrouter/free"),
+    ...freeChatModels.filter((id) => id !== "openrouter/free"),
+  ].slice(0, 5);
+  if (prioritized.length === 0) throw new Error("OpenRouter models API returned no free chat models");
+  return prioritized;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -55,15 +83,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     let answer = "";
     if (openRouterKey) {
+      const models = await getFreeChatModels();
       const failures: string[] = [];
-      for (const model of openRouterModels) {
+      for (const model of models) {
         const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST",
-          headers: { Authorization: `Bearer ${openRouterKey}`, "Content-Type": "application/json", "HTTP-Referer": "https://swiftreport.vercel.app", "X-Title": "SwiftReport AI" },
+          headers: {
+            Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+            "HTTP-Referer": "https://swiftreport.vercel.app",
+            "X-Title": "SwiftReport AI",
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify({ model, max_tokens: 500, messages: [{ role: "system", content: systemPrompt }, ...conversation] }),
         });
+        const raw = await response.text();
         if (response.ok) {
-          const data = await response.json();
+          const data = JSON.parse(raw);
           answer = data.choices?.[0]?.message?.content || "";
           if (answer) break;
           const detail = "OpenRouter returned an empty model response";
@@ -72,9 +107,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           continue;
         }
 
-        const providerMessage = await readProviderError(response);
-        console.error("OpenRouter model error:", { model, status: response.status, message: providerMessage });
-        failures.push(`${model} (${response.status}): ${providerMessage}`);
+        const detail = `HTTP ${response.status}: ${raw}`;
+        console.error("OpenRouter chat completions API error:", { model, status: response.status, response: raw });
+        failures.push(`${model}: ${detail}`);
         if (!retryableOpenRouterStatuses.has(response.status)) break;
       }
       if (!answer) {
