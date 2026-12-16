@@ -12,6 +12,25 @@ function sendError(res: VercelResponse, status: number, uk: string, en: string) 
   return res.status(status).json({ error: uk, error_en: en });
 }
 
+const openRouterModels = [
+  "openrouter/free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "google/gemma-3-27b-it:free",
+];
+const retryableOpenRouterStatuses = new Set([404, 429, 503]);
+
+async function readProviderError(response: Response): Promise<string> {
+  const raw = await response.text();
+  if (!raw) return response.statusText || "No error details provided";
+  try {
+    const data = JSON.parse(raw);
+    const message = data?.error?.message || data?.message || data?.error?.metadata?.raw;
+    return String(message || raw).slice(0, 1000);
+  } catch {
+    return raw.slice(0, 1000);
+  }
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "Дозволено лише POST.", error_en: "Only POST is allowed." });
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch { return null; } })() : req.body;
@@ -36,14 +55,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     let answer = "";
     if (openRouterKey) {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${openRouterKey}`, "Content-Type": "application/json", "HTTP-Referer": "https://swiftreport.vercel.app", "X-Title": "SwiftReport AI" },
-        body: JSON.stringify({ model: "google/gemini-2.5-flash", max_tokens: 500, messages: [{ role: "system", content: systemPrompt }, ...conversation] }),
-      });
-      if (!response.ok) throw new Error(`Provider returned ${response.status}`);
-      const data = await response.json();
-      answer = data.choices?.[0]?.message?.content || "";
+      const failures: string[] = [];
+      for (const model of openRouterModels) {
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${openRouterKey}`, "Content-Type": "application/json", "HTTP-Referer": "https://swiftreport.vercel.app", "X-Title": "SwiftReport AI" },
+          body: JSON.stringify({ model, max_tokens: 500, messages: [{ role: "system", content: systemPrompt }, ...conversation] }),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          answer = data.choices?.[0]?.message?.content || "";
+          if (answer) break;
+          const detail = "OpenRouter returned an empty model response";
+          console.error("OpenRouter model error:", { model, status: response.status, message: detail });
+          failures.push(`${model}: ${detail}`);
+          continue;
+        }
+
+        const providerMessage = await readProviderError(response);
+        console.error("OpenRouter model error:", { model, status: response.status, message: providerMessage });
+        failures.push(`${model} (${response.status}): ${providerMessage}`);
+        if (!retryableOpenRouterStatuses.has(response.status)) break;
+      }
+      if (!answer) {
+        const detail = failures.join("; ") || "OpenRouter returned no response";
+        return sendError(res, 502, `Не вдалося отримати відповідь від OpenRouter. Деталі: ${detail}`, `OpenRouter could not provide a response. Details: ${detail}`);
+      }
     } else {
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey!)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -56,7 +93,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!answer) throw new Error("Empty model response");
     return res.status(200).json({ message: answer });
   } catch (error) {
-    console.error("AI chat provider error:", error);
-    return sendError(res, 502, "Не вдалося отримати відповідь від ШІ. Повторіть запит.", "The AI service could not answer. Please retry.");
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("AI chat provider error:", detail);
+    return sendError(res, 502, `Не вдалося отримати відповідь від ШІ. Деталі: ${detail}`, `The AI service could not answer. Details: ${detail}`);
   }
 }
