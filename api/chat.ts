@@ -6,7 +6,7 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 const requestsByIp = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
 
-const systemPrompt = `You are SwiftReport AI-консультант, an expert in financial and management reporting, CSV data analysis, business metrics (ROI, margins, revenue, expenses, cash gaps), and the SwiftReport platform. Answer directly and in a clear structure, using the user's language (Ukrainian or English). Stay within business, finance, reporting, data analysis, and SwiftReport topics. If asked about something unrelated, politely redirect to these topics. Do not invent platform capabilities.`;
+const systemPrompt = `You are SwiftReport AI-консультант, an expert in financial and management reporting, CSV data analysis, business metrics (ROI, margins, revenue, expenses, cash gaps), and the SwiftReport platform. Answer briefly and in a clear structure, using the user's language (Ukrainian or English). Prefer compact bulleted lists over wide Markdown tables. Stay within business, finance, reporting, data analysis, and SwiftReport topics. If asked about something unrelated, politely redirect to these topics. Do not invent platform capabilities.`;
 
 function sendError(res: VercelResponse, status: number, uk: string, en: string) {
   return res.status(status).json({ error: uk, error_en: en });
