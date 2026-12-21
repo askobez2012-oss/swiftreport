@@ -8,7 +8,7 @@ import { CaseStudiesSection } from "./components/CaseStudiesSection";
 import { CsvAnalyzer } from "./components/CsvAnalyzer";
 import { PricingSection } from "./components/PricingSection";
 import { FaqSection } from "./components/FaqSection";
-import { DemoModal, DemoSection } from "./components/DemoSection";
+import { DemoModal, DemoSection, type CalculatorValues } from "./components/DemoSection";
 import { Footer } from "./components/Footer";
 import { PageEnhancements } from "./components/PageEnhancements";
 import { PreferencesProvider, usePreferences } from "./preferences";
@@ -67,6 +67,7 @@ function AuthNoticeBanner() {
 function LandingPage() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [demoPresetNote, setDemoPresetNote] = useState("");
+  const [calculator, setCalculator] = useState<CalculatorValues | undefined>();
   const [authOpen, setAuthOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
@@ -75,7 +76,8 @@ function LandingPage() {
     setDemoModalOpen(true);
   };
   const scrollCalculator = () => document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
-  const selectNote = (note: string) => {
+  const selectNote = (note: string, values?: CalculatorValues) => {
+    setCalculator(values);
     setDemoPresetNote(note);
     document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -95,10 +97,10 @@ function LandingPage() {
         <CsvAnalyzer />
         <PricingSection onSelectPlan={selectNote} />
         <FaqSection onOpenDemo={openDemo} />
-        <DemoSection presetNote={demoPresetNote} />
+        <DemoSection presetNote={demoPresetNote} onOpenDemo={() => openDemo()} />
       </main>
       <Footer />
-      <DemoModal isOpen={demoModalOpen} presetNote={demoPresetNote} onClose={() => setDemoModalOpen(false)} />
+      <DemoModal isOpen={demoModalOpen} presetNote={demoPresetNote} calculator={calculator} onClose={() => setDemoModalOpen(false)} />
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
       <AccountPanel isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
       <AuthNoticeBanner />
